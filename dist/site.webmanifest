@@ -1,11 +1,11 @@
 {
   "name": "GamesPlayLand – Parking Games",
   "short_name": "GamesPlayLand",
-  "description": "Play original browser parking games free at GamesPlayLand. Tight bays, night lots, truck docks and car-jam puzzles. No downloads, no sign-up, keyboard and touch controls.",
+  "description": "Play free online parking games at GamesPlayLand. Explore car parking, truck parking, bus driving and parking puzzle games directly in your browser.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0e14",
-  "theme_color": "#0a0e14",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
   "icons": [
     {
       "src": "/assets/icons/icon-192.png",

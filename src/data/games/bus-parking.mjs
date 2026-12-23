@@ -7,10 +7,10 @@ export const BUS_PARKING = {
   h1: 'Bus Parking – Play Online Free',
   title: 'Bus Parking – Play a Free Bus Parking Game Online',
   description:
-    'Play Bus Parking free online. Five night depot levels with an 11-metre bus, terminal bays and cone-lined lanes. Works on desktop and mobile.',
+    'Play Bus Parking free online. Five night depot levels with an 11-meter bus, terminal bays and cone-lined lanes. Works on desktop and mobile.',
   kicker: 'Night depot challenge',
   cardBlurb:
-    'Eleven metres of bus, five night depots and a terminal bay that was clearly designed by an optimist.',
+    'Eleven meters of bus, five night depots and a terminal bay that was clearly designed by an optimist.',
   category: 'truck',
   categoryLabel: 'Truck & bus',
   engine: 'parking',
@@ -26,7 +26,7 @@ export const BUS_PARKING = {
   duration: '1–6 minutes per level',
   players: '1 player',
   levelsCount: 5,
-  intro: `Bus Parking hands you the longest vehicle on the site: eleven metres of bus, a night depot and a bay that leaves very little room for imagination. Five levels, cone-lined lanes and a turning circle best described as a rumour.`,
+  intro: `Bus Parking hands you the longest vehicle on the site: eleven meters of bus, a night depot and a bay that leaves very little room for imagination. Five levels, cone-lined lanes and a turning circle best described as a rumour.`,
   about: `<p>The bus is the hardest vehicle in the GamesPlayLand garage. It is longer than the truck, slower to steer and unforgiving of a late turn. In a night depot, that combination turns every approach into a small planning exercise.</p>
 <p>Each level has a distinct job: an open terminal bay, a depot U-turn, a cone-marked pick-up lane, a slot between two parked buses and a final run with a barrier and a tight dock. The cones are there to show the lane, not to add decoration — clipping them costs you damage and time.</p>
 <p>If you have played the truck game, the skills transfer, but the bus rewards even earlier planning. If you have only played the car games, expect the first level to feel strange for about thirty seconds. Then it clicks.</p>`,
@@ -50,7 +50,7 @@ export const BUS_PARKING = {
     'Touch controls scale to the screen and the lower speeds make thumb steering practical. The whole depot is framed, so you can always see where the rear of the bus is going.',
   features: [
     {
-      title: 'An 11-metre vehicle',
+      title: 'An 11-meter vehicle',
       text: 'The longest and least forgiving vehicle in the collection, with a turning circle to match.',
     },
     {
@@ -62,8 +62,8 @@ export const BUS_PARKING = {
       text: 'Cones mark the intended route. They knock over harmlessly, but cutting inside them usually puts the rear of the bus into a wall.',
     },
     {
-      title: 'Tight neighbour bays',
-      text: 'Two levels park you between other buses, where a half-metre error is the difference between a star and a scratch.',
+      title: 'Tight neighbor bays',
+      text: 'Two levels park you between other buses, where a half-meter error is the difference between a star and a scratch.',
     },
     {
       title: 'Full damage model',
@@ -73,7 +73,7 @@ export const BUS_PARKING = {
   tips: [
     {
       title: 'Think in bus lengths',
-      text: 'Every gap is measured against eleven metres, not against the cab. If the space does not fit a bus, it does not fit you.',
+      text: 'Every gap is measured against eleven meters, not against the cab. If the space does not fit a bus, it does not fit you.',
     },
     {
       title: 'Steer before you need to',
@@ -85,7 +85,7 @@ export const BUS_PARKING = {
     },
     {
       title: 'Reverse straight',
-      text: 'When backing into a bay, keep the wheel centred. A bus cannot correct a crooked reverse in a short slot.',
+      text: 'When backing into a bay, keep the wheel centered. A bus cannot correct a crooked reverse in a short slot.',
     },
     {
       title: 'Take the two-star win',

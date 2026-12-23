@@ -8,7 +8,7 @@ export const PARKING_JAM = {
   title: 'Parking Jam – Free Car Puzzle Game Online',
   description:
     'Play Parking Jam free online. Eight sliding-block car puzzles on a 6x6 lot. Tap, drag or use the keyboard to clear the exit. No timer, no download.',
-  kicker: 'Car park logic puzzle',
+  kicker: 'Parking lot logic puzzle',
   cardBlurb:
     'A 6x6 lot, a blocked exit and eight puzzles that reward patience over speed.',
   category: 'puzzle',
@@ -80,7 +80,7 @@ export const PARKING_JAM = {
       text: 'A car that cannot move in either direction is usually the one holding the whole puzzle together. Free it first.',
     },
     {
-      title: 'Work backwards',
+      title: 'Work backward',
       text: 'Start at the exit and trace the path the red car needs. The last blocker is often easier to identify than the first.',
     },
     {
@@ -119,7 +119,7 @@ export const PARKING_JAM = {
     { n: 2, name: 'Two Deep', focus: 'Two columns to clear', par: '8 moves' },
     { n: 3, name: 'Wrong Order', focus: 'A horizontal car blocks the drop', par: '15 moves' },
     { n: 4, name: 'Column Lock', focus: 'Three locked columns', par: '13 moves' },
-    { n: 5, name: 'Car Park Tangle', focus: 'A car that must move aside first', par: '13 moves' },
+    { n: 5, name: 'Parking Lot Tangle', focus: 'A car that must move aside first', par: '13 moves' },
     { n: 6, name: 'Rush Hour', focus: 'The bottom row limits every drop', par: '13 moves' },
     { n: 7, name: 'Gridlock', focus: 'A hidden blocker below the exit row', par: '14 moves' },
     { n: 8, name: 'Full Grid', focus: 'A complete sequence with no slack', par: '14 moves' },

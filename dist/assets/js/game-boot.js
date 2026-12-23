@@ -11,6 +11,10 @@
   const canvas = document.getElementById('game-canvas');
   let started = false;
 
+  function track(name, detail) {
+    if (typeof window.gplTrack === 'function') window.gplTrack(name, detail);
+  }
+
   function fail(message) {
     if (loading) {
       loading.hidden = false;
@@ -45,6 +49,7 @@
       const init = isJam ? mod.initParkingJam : mod.initParkingGame;
       if (typeof init !== 'function') throw new Error('Game engine failed to load');
       init({ data, stage, canvas });
+      track('game_start', { game_slug: data.slug, engine: data.engine });
       if (loading) loading.hidden = true;
       canvas.setAttribute('tabindex', '-1');
       canvas.focus({ preventScroll: true });

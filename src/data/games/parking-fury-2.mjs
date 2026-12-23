@@ -28,7 +28,7 @@ export const PARKING_FURY_2 = {
   levelsCount: 10,
   intro: `Parking Fury 2 is the night shift. The same precise top-down handling returns, but the lots are darker, the bays are tighter and the par times assume you already know how to reverse. Ten levels, no tutorial, no second chances on the damage bar.`,
   about: `<p>The sequel keeps the physics that made the first game work and changes the questions it asks. Bays sit closer to walls, corridors narrow, and several levels give you a single clean approach that disappears if you overshoot the turn.</p>
-<p>Night changes more than the colour palette. Headlight beams make the far edge of the lot harder to read, so you plan the whole route before you move instead of reacting to what appears. Par times are five to ten seconds lower than the first game, which means a clean line matters as much as a clean park.</p>
+<p>Night changes more than the color palette. Headlight beams make the far edge of the lot harder to read, so you plan the whole route before you move instead of reacting to what appears. Par times are five to ten seconds lower than the first game, which means a clean line matters as much as a clean park.</p>
 <p>All ten levels are unlocked from the start. If a layout frustrates you, skip it and come back — the level strip below the game remembers your best stars for each bay.</p>`,
   howTo: [
     'Press play and pick any level from the strip below the frame. Nothing is locked.',
@@ -77,7 +77,7 @@ export const PARKING_FURY_2 = {
     },
     {
       title: 'Brake earlier than feels right',
-      text: 'The night palette hides kerbs. If you are unsure where the edge is, assume it is one metre closer than it looks.',
+      text: 'The night palette hides curbs. If you are unsure where the edge is, assume it is one meter closer than it looks.',
     },
     {
       title: 'Use the bay lines as a mirror',

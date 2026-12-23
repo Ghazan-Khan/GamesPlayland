@@ -152,3 +152,37 @@ Open items that require a production environment or a human decision:
 3. **Domain and hosting.** Canonicals assume `https://gamesplayland.com`. If a staging domain is used first, change `SITE.url` in `src/site.config.mjs` before building, or QA's origin check will fail by design.
 4. **Search Console verification.** Required before any ranking/traffic claims; none are made in this report.
 5. **Browser-matrix expansion.** Testing was done in the harness's Chromium. Safari/Firefox touch behaviour should be spot-checked after launch, particularly fullscreen and pointer capture on the jam puzzle.
+
+---
+
+## 7. Transformation update (22–23 December 2026)
+
+### Summary of improvements
+
+- **Site config & locale (`src/site.config.mjs`):** Switched to `en-US` / `en_US`, added accessible **Parking Games** dropdown navigation, added `/guides/` and `/disclaimer/` links, and added blank opt-in `ANALYTICS` placeholders (no third-party trackers load by default).
+- **Performance & security (`build.mjs`, `src/layout.mjs`):** Moved CSS out of inline HTML into a minified, fingerprinted external stylesheet (`assets/css/main.430ddd40c2.css`, `35.3 KB` down from `46.2 KB`), cutting top HTML pages by ~40–65%. Added `dist/.htaccess` with `ErrorDocument 404 /404.html`, HTTPS redirect, `Content-Security-Policy`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS, compression, and immutable caching for fingerprinted CSS.
+- **OG artwork & procedural thumbnails (`build.mjs`, `src/lib/art.mjs`):** Replaced misleading homepage OG title (`Parking Fury` → `GamesPlayLand`), added dedicated OG banners for `/guides/` and all 6 guides (`15` OG images total), added `cleanArtText()` to eliminate `?` glyphs from unsupported bitmap font characters, and switched game thumbnails to short clean `game.name` labels.
+- **Templates & SEO (`src/templates.mjs`):** Updated homepage `<title>`, meta description, H1 (`Play Free Online Parking Games`), removed the redundant single-item `Home` breadcrumb, organized the homepage into category discovery bands, added `/guides/` and `/disclaimer/`, fixed dead `href="#"` TOC anchors on all trust pages using `slugify()` section IDs, replaced the hardcoded `"Practise in Parking Fury"` guide CTA with contextual CTAs, fixed `VideoGame.numberOfPlayers` to `QuantitativeValue`, omitted empty `Organization.sameAs`, fixed per-page `<lastmod>` in `sitemap.xml`, and updated the Parking Jam sidebar star-scoring rules to match engine logic (`<= par` = 3★, `<= par + 5` = 2★).
+- **Game engines & scripts (`src/js/`):** Implemented real `prefers-reduced-motion` handling and standard Gamepad API polling in `parking-engine.js`, refined touch-device detection to avoid false positives on desktop touchscreen laptops, added privacy-safe `window.gplTrack()` event hooks (`game_start`, `game_fullscreen`, `game_restart`, `game_complete`, `related_game_click`) across `site.js`, `game-boot.js`, `parking-engine.js`, and `parking-jam.js`, fixed `R` restart in Free Drive sandbox to respawn cleanly, fixed HUD/label overlap in `parking-jam.js`, and tightened URL sanitization in `site.js`.
+- **American English pass:** Standardized copy across `src/templates.mjs`, `src/data/categories.mjs`, `src/data/guides.mjs`, `src/data/levels.mjs`, and `src/data/games/*.mjs`, and corrected the factual disclosure sentence in `best-parking-games` (all 7 picks are GamesPlayLand originals).
+- **Visual & SVG fixes (`src/styles/main.css`, `src/layout.mjs`):** Fixed oversized `.btn svg` and `.section-head .link-more svg` icons, added explicit `width`/`height` attributes to all 19 inline SVGs in `ICONS`, moved `.float-chip` below the hero artwork, made the mobile nav drawer opaque, and centered `.search-kind` badges on `/search/`.
+- **QA & documentation (`scripts/qa.mjs`, `docs/analytics-setup.md`, `docs/outreach-plan.md`):** Upgraded `scripts/qa.mjs` to enforce `en-US`, external fingerprinted CSS, `.htaccess` presence/headers, `VideoGame.numberOfPlayers` schema shape, dead `href="#"` anchors, and British English regressions. Added analytics/event setup and zero-budget US outreach plans.
+
+### Verification results
+
+| Check | Result |
+| --- | --- |
+| `node scripts/validate-levels.mjs` | **PASS** — 49 level packs checked, 0 failures. |
+| `node build.mjs` | **PASS** — 25 pages + 404, 7 games, 7 thumbs, 15 OG images, 24 sitemap URLs, CSS `35.3 KB`. |
+| `node scripts/qa.mjs` | **PASS** — 26 pages checked, 24 sitemap URLs, 0 failures, 0 warnings. |
+| Inline SVG sizing audit | **PASS** — 0 unsized `<svg>` elements across all generated `dist/*.html`. |
+| Browser QA (initial + fix pass) | **PASS** on homepage H1/sections/dropdown/Escape, `/guides/`, `/disclaimer/`, `/about-us/` TOC anchors, `/parking-fury/` Play/timer/Pause/Resume, `/parking-jam/` board/HUD/star rules, `/search/?q=truck` badges, hero CTAs, pill placement, thumbnail glyphs, and opaque mobile drawer (0 console/network errors). |
+| Final `.link-more` arrow screenshot | **Not re-run** — browser subagent hit quota (`RESOURCE_EXHAUSTED`) after the final arrow SVG fix; CSS rule and explicit SVG `width="18" height="18"` were verified in `dist/`. |
+
+- **Real game imagery & Midnight Indigo + Sunset Amber palette (23 December 2026):** Replaced blocky procedural bitmap PNG thumbnails/banners with crisp realistic `.jpg` artwork (`src/assets/thumbs/*.jpg` at `960×600`, `src/assets/og/*.jpg` at `1200×630` — Parking Fury 1–3, Truck Parking, Home hero, Guides banner, twilight Bus Parking deck crop, open-lot Free Drive crop, and high-res anti-aliased Parking Jam overhead diorama). Upgraded the entire UI, favicon, app icons, and both Canvas game engines from neon lime/charcoal to a cohesive **Midnight Indigo-Navy (`#0b1020`) + Sunset Amber/Coral (`#ff8a3d`) + Sky Cyan (`#38bdf8`)** palette. Build time improved from ~20.9 s to **0.21 s**, and QA passed (`26` pages, `24` sitemap URLs, `0` failures, `0` warnings).
+
+### Remaining items requiring user action
+
+1. **Reconnect GitHub & publish:** Changes are built and verified locally in `C:\Users\ok\.gemini\antigravity\scratch\GamesPlayland`; publishing to a feature branch/PR on `Ghazan-Khan/GamesPlayland` requires re-authenticating the GitHub plugin (and note `git` over TLS previously reported `SEC_E_UNTRUSTED_ROOT`, so pushing via `gh api` or local Git cert config is needed).
+2. **Visual spot-check:** Spot-check the homepage `.link-more` arrow icons and Safari/Firefox touch controls in a browser.
+3. **Production items:** Confirm `hello@gamesplayland.com` is monitored, attach `gamesplayland.com` on Hostinger so `dist/.htaccess` and `robots.txt` take effect, verify Search Console & submit `sitemap.xml`, record real PageSpeed Insights LCP/INP/CLS scores, and review brand/trademark usage of the *Parking Fury* name.

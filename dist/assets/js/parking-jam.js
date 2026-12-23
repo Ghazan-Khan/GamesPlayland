@@ -352,10 +352,16 @@ export function initParkingJam({ data, stage, canvas }) {
       </div>
     </div>`;
     stage.appendChild(overlay);
-    overlay.querySelector('[data-retry]').addEventListener('click', reset);
+    overlay.querySelector('[data-retry]').addEventListener('click', () => {
+      if (typeof window.gplTrack === 'function') window.gplTrack('game_restart', { game_slug: data.slug, level: levelIndex + 1 });
+      reset();
+    });
     const next = overlay.querySelector('[data-next]');
     if (next) next.addEventListener('click', () => buildLevel(levelIndex + 1));
     (next || overlay.querySelector('[data-retry]')).focus({ preventScroll: true });
+    if (typeof window.gplTrack === 'function') {
+      window.gplTrack('game_complete', { game_slug: data.slug, level: levelIndex + 1, stars: earned, moves });
+    }
   }
 
   function updateHud() {
@@ -391,10 +397,19 @@ export function initParkingJam({ data, stage, canvas }) {
     btn.addEventListener('click', () => {
       const action = btn.dataset.action;
       if (action === 'undo') undo();
-      else if (action === 'restart') reset();
-      else if (action === 'fullscreen') {
-        if (!document.fullscreenElement) stage.requestFullscreen?.().catch(() => {});
-        else document.exitFullscreen?.().catch(() => {});
+      else if (action === 'restart') {
+        if (typeof window.gplTrack === 'function') window.gplTrack('game_restart', { game_slug: data.slug, level: levelIndex + 1 });
+        reset();
+      } else if (action === 'fullscreen') {
+        if (!document.fullscreenElement) {
+          stage.requestFullscreen?.().then(() => {
+            if (typeof window.gplTrack === 'function') window.gplTrack('game_fullscreen', { game_slug: data.slug, state: 'enter' });
+          }).catch(() => {});
+        } else {
+          document.exitFullscreen?.().then(() => {
+            if (typeof window.gplTrack === 'function') window.gplTrack('game_fullscreen', { game_slug: data.slug, state: 'exit' });
+          }).catch(() => {});
+        }
       }
     });
   }
@@ -421,12 +436,14 @@ export function initParkingJam({ data, stage, canvas }) {
     viewH = Math.max(1, rect.height);
     canvas.width = Math.round(viewW * dpr);
     canvas.height = Math.round(viewH * dpr);
-    const size = Math.min(viewW, viewH) * 0.9;
+    const topPad = 66;
+    const bottomPad = 18;
+    const size = Math.max(120, Math.min(viewW - 32, viewH - topPad - bottomPad));
     board = {
       size,
       cell: size / 6,
       left: (viewW - size) / 2,
-      top: (viewH - size) / 2,
+      top: topPad + (viewH - topPad - bottomPad - size) / 2,
     };
     layoutButtons();
   }
@@ -473,14 +490,14 @@ export function initParkingJam({ data, stage, canvas }) {
 
     // exit gap on the right, row 2
     const exitY = top + 2 * cell;
-    ctx.fillStyle = 'rgba(198,255,46,0.14)';
+    ctx.fillStyle = 'rgba(255,138,61,0.16)';
     ctx.fillRect(left + size - 2, exitY + cell * 0.08, 8, cell * 0.84);
-    ctx.strokeStyle = 'rgba(198,255,46,0.65)';
+    ctx.strokeStyle = 'rgba(255,158,68,0.85)';
     ctx.lineWidth = 2;
     ctx.strokeRect(left + size - 2, exitY + cell * 0.08, 8, cell * 0.84);
 
     // exit arrow
-    ctx.fillStyle = 'rgba(198,255,46,0.75)';
+    ctx.fillStyle = 'rgba(255,158,68,0.9)';
     ctx.beginPath();
     ctx.moveTo(left + size - 26, exitY + cell * 0.5);
     ctx.lineTo(left + size - 36, exitY + cell * 0.5 - 7);
@@ -543,7 +560,7 @@ export function initParkingJam({ data, stage, canvas }) {
       }
 
       if (car.id === selected) {
-        ctx.strokeStyle = 'rgba(198,255,46,0.85)';
+        ctx.strokeStyle = 'rgba(56,189,248,0.95)';
         ctx.lineWidth = 2;
         rr(ctx, x + pad - 1.5, y + pad - 1.5, w - pad * 2 + 3, h - pad * 2 + 3, cell * 0.17);
         ctx.stroke();
@@ -554,7 +571,7 @@ export function initParkingJam({ data, stage, canvas }) {
     const goal = carById('goal');
     if (goal && goal.x + goal.len >= 6) {
       const a = 0.35 + Math.sin(t * 6) * 0.2;
-      ctx.fillStyle = `rgba(198,255,46,${a})`;
+      ctx.fillStyle = `rgba(255,158,68,${a})`;
       ctx.beginPath();
       ctx.arc(left + size + 2, exitY + cell * 0.5, 5, 0, Math.PI * 2);
       ctx.fill();

@@ -39,4 +39,4 @@ All games are original in-house implementations. They are not affiliated with th
 
 ## Status
 
-Build, level validation and QA all pass: 23 pages + 404, 7 games, 49 validated levels/puzzles, 22 sitemap URLs, 0 QA failures, 0 warnings. Lighthouse scores 100/100/100 for accessibility, best practices and SEO on both the home page and a game page.
+Build, level validation, and QA all pass: 25 pages + 404, 7 games, 49 validated levels/puzzles, 24 sitemap URLs, 0 QA failures, 0 warnings, and a minified fingerprinted stylesheet (`35.3 KB`). See `docs/build-report.md` for full verification details and remaining production items.

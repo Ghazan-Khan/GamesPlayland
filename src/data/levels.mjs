@@ -1,7 +1,7 @@
 /**
  * Level data for the original GamesPlayLand parking engine.
- * All coordinates are metres. x grows right, y grows down, angles in degrees
- * (0 = facing east, 90 = facing south). Obstacles are centre-based rectangles.
+ * All coordinates are meters. x grows right, y grows down, angles in degrees
+ * (0 = facing east, 90 = facing south). Obstacles are center-based rectangles.
  */
 
 const CAR_COLORS = ['#e8edf4', '#8fa3b8', '#3d6ea8', '#b8483f', '#2f3b46', '#c9a227', '#5c8f6a'];
@@ -49,7 +49,7 @@ export const PARKING_FURY = [
   },
   {
     id: 3,
-    name: 'Tight Neighbours',
+    name: 'Tight Neighbors',
     hint: 'Two cars are already waiting either side. Line up before you commit.',
     vehicle: 'sedan',
     start: { x: 6, y: 20, a: 0 },
@@ -97,7 +97,7 @@ export const PARKING_FURY = [
   {
     id: 6,
     name: 'Tight Squeeze',
-    hint: 'The corridor is only eight metres wide. Keep the wheel straight.',
+    hint: 'The corridor is only eight meters wide. Keep the wheel straight.',
     vehicle: 'sedan',
     start: { x: 6, y: 13, a: 0 },
     bay: bay(40, 13, 0),
@@ -163,7 +163,7 @@ export const PARKING_FURY = [
   {
     id: 11,
     name: 'Narrow Entry',
-    hint: 'A 5.5 metre gap in the wall. Straighten up early.',
+    hint: 'A 5.5 meter gap in the wall. Straighten up early.',
     vehicle: 'sedan',
     start: { x: 6, y: 24, a: 0 },
     bay: bay(40, 7, -90),
@@ -179,7 +179,7 @@ export const PARKING_FURY = [
   {
     id: 12,
     name: 'Final Exam',
-    hint: 'Pillars, cones and a one-car gap. Everything you have practised.',
+    hint: 'Pillars, cones and a one-car gap. Everything you have practiced.',
     vehicle: 'sedan',
     start: { x: 6, y: 28, a: 0 },
     bay: bay(43, 17, -90),
@@ -223,7 +223,7 @@ export const PARKING_FURY_2 = [
   {
     id: 2,
     name: 'Rain Lane',
-    hint: 'A long corridor with a bay at the far end. Do not clip the kerbs.',
+    hint: 'A long corridor with a bay at the far end. Do not clip the curbs.',
     vehicle: 'sedan',
     start: { x: 6, y: 6, a: 0 },
     bay: bay(42, 15, 0),
@@ -305,7 +305,7 @@ export const PARKING_FURY_2 = [
   {
     id: 7,
     name: 'Tight Turn',
-    hint: 'A 42 metre lot means a short U-turn. Brake before you steer.',
+    hint: 'A 42 meter lot means a short U-turn. Brake before you steer.',
     vehicle: 'sedan',
     start: { x: 6, y: 20, a: 0 },
     bay: bay(34, 20, 180),
@@ -382,7 +382,7 @@ export const PARKING_FURY_3 = [
   {
     id: 2,
     name: 'Level B1 — Ramp',
-    hint: 'The ramp column narrows the lane to nine metres.',
+    hint: 'The ramp column narrows the lane to nine meters.',
     vehicle: 'sedan',
     start: { x: 6, y: 8, a: 0 },
     bay: bay(38, 22, 0),
@@ -470,7 +470,7 @@ export const PARKING_FURY_3 = [
   {
     id: 8,
     name: 'Level B5 — Exam',
-    hint: 'Narrow bay, two neighbours and a pillar. The full garage test.',
+    hint: 'Narrow bay, two neighbors and a pillar. The full garage test.',
     vehicle: 'sedan',
     start: { x: 6, y: 28, a: 0 },
     bay: bay(40, 16, -90),
@@ -577,7 +577,7 @@ export const BUS_PARKING = [
   {
     id: 1,
     name: 'Terminal Bay',
-    hint: 'Twelve metres of bus. Give yourself room to straighten.',
+    hint: 'Twelve meters of bus. Give yourself room to straighten.',
     vehicle: 'bus',
     start: { x: 10, y: 34, a: 0 },
     bay: busBay(62, 10, -90),
@@ -655,7 +655,7 @@ export const FREE_DRIVE = [
   {
     id: 1,
     name: 'Open Yard',
-    hint: 'No timer, no target. Practise turns, reverses and tight gaps.',
+    hint: 'No timer, no target. Practice turns, reverses and tight gaps.',
     vehicle: 'sedan',
     start: { x: 12, y: 40, a: 0 },
     bay: null,
@@ -731,7 +731,7 @@ export const PARKING_JAM = [
   },
   {
     id: 5,
-    name: 'Car Park Tangle',
+    name: 'Parking Lot Tangle',
     hint: 'Sometimes a car has to move aside before the drop is open.',
     cars: [
       { id: 'goal', x: 0, y: 2, len: 2, dir: 'h', color: 'goal' },

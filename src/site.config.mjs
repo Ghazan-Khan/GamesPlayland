@@ -2,24 +2,42 @@ export const SITE = {
   name: 'GamesPlayLand',
   domain: 'gamesplayland.com',
   url: 'https://gamesplayland.com',
-  tagline: 'Parking games worth the squeeze.',
+  tagline: 'Free online parking games — built to play, not wait.',
   description:
-    'Play original browser parking games free at GamesPlayLand. Tight bays, night lots, truck docks and car-jam puzzles. No downloads, no sign-up, keyboard and touch controls.',
+    'Play free online parking games at GamesPlayLand. Explore car parking, truck parking, bus driving and parking puzzle games directly in your browser.',
   email: 'hello@gamesplayland.com',
-  locale: 'en',
-  themeColor: '#0a0e14',
-  accent: '#c6ff2e',
+  locale: 'en-US',
+  ogLocale: 'en_US',
+  themeColor: '#0b1020',
+  accent: '#ff8a3d',
   launchDate: '2026-11-13',
-  author: 'GamesPlayLand Studio',
+  updatedDate: '2026-12-22',
+  author: 'GamesPlayLand',
+  socialProfiles: [],
 };
+
+/**
+ * Optional analytics and verification placeholders.
+ * Leave empty until real IDs are supplied. No third-party scripts load when blank.
+ */
+export const ANALYTICS = {
+  ga4MeasurementId: '', // e.g. 'G-XXXXXXXXXX'
+  clarityProjectId: '', // e.g. 'abcdefghij'
+  gscVerification: '',  // Google Search Console meta content token
+};
+
+export const GAMES_MENU = [
+  { label: 'Car Parking Games', desc: '3 games · 30 levels', href: '/car-parking-games/' },
+  { label: 'Truck & Bus Parking', desc: '2 games · 10 levels', href: '/truck-parking-games/' },
+  { label: 'Parking Puzzle Games', desc: '1 game · 8 puzzles', href: '/parking-puzzle-games/' },
+  { label: 'Driving Sandbox', desc: '1 open-lot sandbox', href: '/driving-games/' },
+];
 
 export const NAV = [
   { label: 'Home', href: '/' },
-  { label: 'Car Parking', href: '/car-parking-games/' },
-  { label: 'Truck & Bus', href: '/truck-parking-games/' },
-  { label: 'Puzzle', href: '/parking-puzzle-games/' },
-  { label: 'Driving', href: '/driving-games/' },
-  { label: 'Guides', href: '/best-parking-games/' },
+  { label: 'Parking Games', href: '/car-parking-games/', dropdown: GAMES_MENU },
+  { label: 'Guides', href: '/guides/' },
+  { label: 'About', href: '/about-us/' },
 ];
 
 export const FOOTER_LINKS = [
@@ -36,11 +54,11 @@ export const FOOTER_LINKS = [
     ],
   },
   {
-    title: 'Browse',
+    title: 'Categories',
     links: [
       { label: 'Car parking games', href: '/car-parking-games/' },
       { label: 'Truck & bus parking', href: '/truck-parking-games/' },
-      { label: 'Parking puzzles', href: '/parking-puzzle-games/' },
+      { label: 'Parking puzzle games', href: '/parking-puzzle-games/' },
       { label: 'Driving games', href: '/driving-games/' },
       { label: 'Best parking games', href: '/best-parking-games/' },
       { label: 'Games like Parking Fury', href: '/games-like-parking-fury/' },
@@ -49,6 +67,7 @@ export const FOOTER_LINKS = [
   {
     title: 'Guides',
     links: [
+      { label: 'All guides', href: '/guides/' },
       { label: 'Parking Fury controls', href: '/parking-fury-controls/' },
       { label: 'Parking Fury tips', href: '/parking-fury-tips/' },
       { label: 'Parking Fury levels', href: '/parking-fury-levels/' },
@@ -56,13 +75,14 @@ export const FOOTER_LINKS = [
     ],
   },
   {
-    title: 'Site',
+    title: 'Company & Legal',
     links: [
       { label: 'Search', href: '/search/' },
       { label: 'About us', href: '/about-us/' },
-      { label: 'Contact', href: '/contact-us/' },
+      { label: 'Contact us', href: '/contact-us/' },
       { label: 'Privacy policy', href: '/privacy-policy/' },
       { label: 'Terms of use', href: '/terms-of-use/' },
+      { label: 'Disclaimer', href: '/disclaimer/' },
     ],
   },
 ];

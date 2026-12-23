@@ -26,7 +26,7 @@ export const PARKING_FURY_3 = {
   duration: '1–5 minutes per level',
   players: '1 player',
   levelsCount: 8,
-  intro: `Parking Fury 3 moves the series into a multi-storey car park. The lots are smaller, the walls are concrete and the pillars are exactly where you do not want them. Eight levels, one sedan, and far less space to correct a mistake.`,
+  intro: `Parking Fury 3 moves the series into a multi-storey parking lot. The lots are smaller, the walls are concrete and the pillars are exactly where you do not want them. Eight levels, one sedan, and far less space to correct a mistake.`,
   about: `<p>An underground garage removes the two things that make outdoor parking forgiving: long approach lanes and open space to reset your angle. Every level in Parking Fury 3 is built around a pillar, a service corridor or a deck edge, and the clean line usually requires one deliberate reverse.</p>
 <p>The handling model is unchanged from the first two games. What changes is the margin. Bays are often flanked on three sides, and a late turn that would cost you a scratch outdoors will cost you a wing mirror here. The damage meter is the same, but you will feel it more.</p>
 <p>Eight levels is a deliberate choice. Each one is a distinct garage problem — ramp column, reverse bay, squeeze corridor, spiral — rather than a variation on the same open lot. Clear all eight and you have genuinely learned to park in a tight structure.</p>`,
@@ -34,7 +34,7 @@ export const PARKING_FURY_3 = {
     'Press play and choose a deck from the level strip. All eight are available immediately.',
     'Identify the pillars first. They define the route more than the walls do.',
     'Keep one car width from the concrete on the outside of every turn.',
-    'Enter the bay slowly enough to stop within half a metre. The green marker confirms the position.',
+    'Enter the bay slowly enough to stop within half a meter. The green marker confirms the position.',
     'Finish without damage for a clean run, then replay for the par time and three stars.',
   ],
   controls: [
@@ -122,7 +122,7 @@ export const PARKING_FURY_3 = {
     { n: 5, name: 'Level B3 — Squeeze', focus: 'A service corridor with two corners', par: '55s' },
     { n: 6, name: 'Level B3 — Full Deck', focus: 'One lit bay in a full row', par: '50s' },
     { n: 7, name: 'Level B4 — Spiral', focus: 'A looping route with a late exit', par: '58s' },
-    { n: 8, name: 'Level B5 — Exam', focus: 'Narrow bay, two neighbours and a pillar', par: '65s' },
+    { n: 8, name: 'Level B5 — Exam', focus: 'Narrow bay, two neighbors and a pillar', par: '65s' },
   ],
   related: ['parking-fury', 'parking-fury-2', 'truck-parking', 'bus-parking', 'parking-jam', 'free-drive'],
 };
