@@ -6,6 +6,7 @@ import {
 import {
   layout,
   esc,
+  slugify,
   abs,
   ICONS,
   breadcrumbs,
@@ -27,7 +28,7 @@ const orgJsonLd = {
   description: SITE.description,
   email: SITE.email,
   foundingDate: SITE.launchDate,
-  sameAs: [],
+  ...(SITE.socialProfiles && SITE.socialProfiles.length ? { sameAs: SITE.socialProfiles } : {}),
 };
 
 const websiteJsonLd = {
@@ -36,7 +37,7 @@ const websiteJsonLd = {
   name: SITE.name,
   url: SITE.url,
   description: SITE.description,
-  inLanguage: 'en',
+  inLanguage: SITE.locale,
   potentialAction: {
     '@type': 'SearchAction',
     target: { '@type': 'EntryPoint', urlTemplate: `${SITE.url}/search/?q={search_term_string}` },
@@ -95,9 +96,9 @@ function relatedGamesBlock(slugs, heading = 'Play next') {
     <div class="related-grid">
       ${games
         .map(
-          (game) => `<a class="related-card" href="/${game.slug}/">
-        <img src="/assets/thumbs/${game.slug}.png" alt="" width="640" height="400" loading="lazy" decoding="async">
-        <span><b>${esc(game.name)}</b><span>${esc(game.categoryLabel)} · ${game.levelsCount} ${game.mode === 'puzzle' ? 'puzzles' : 'levels'}</span></span>
+          (game) => `<a class="related-card" href="/${game.slug}/" data-track-related="${esc(game.slug)}">
+        <img src="/assets/thumbs/${game.slug}.jpg" alt="" width="640" height="400" loading="lazy" decoding="async">
+        <span><b>${esc(game.name)}</b><span>${esc(game.categoryLabel)} · ${game.levelsCount} ${game.mode === 'puzzle' ? 'puzzles' : game.mode === 'sandbox' ? 'sandbox' : 'levels'}</span></span>
       </a>`,
         )
         .join('')}
@@ -114,7 +115,18 @@ function disclaimerBlock() {
 </div>`;
 }
 
-function starsRulePanel() {
+function starsRulePanel(game) {
+  if (game && game.mode === 'puzzle') {
+    return `<div class="panel">
+  <h2>Star scoring</h2>
+  <ul class="aside-links">
+    <li><span style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;font-size:.86rem;"><span style="color:var(--lime);font-weight:800;">★★★</span><span style="color:var(--text-soft);">At or under par moves</span></span></li>
+    <li><span style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;font-size:.86rem;"><span style="color:var(--lime);font-weight:800;">★★☆</span><span style="color:var(--text-soft);">Up to 5 moves over par</span></span></li>
+    <li><span style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;font-size:.86rem;"><span style="color:var(--lime);font-weight:800;">★☆☆</span><span style="color:var(--text-soft);">Any solved board</span></span></li>
+  </ul>
+  <p style="margin:12px 0 0;color:var(--muted-dim);font-size:.78rem;line-height:1.5;">There is no timer or damage meter. Undo and reset are free, and best stars save in this browser.</p>
+</div>`;
+  }
   return `<div class="panel">
   <h2>Star scoring</h2>
   <ul class="aside-links">
@@ -144,70 +156,72 @@ function keyCaps(keys) {
 
 export function homePage() {
   const featured = FEATURED;
+  const carGames = gamesByCategory('car');
+  const heavyGames = gamesByCategory('truck');
+  const puzzleGames = gamesByCategory('puzzle');
+  const drivingGames = gamesByCategory('driving');
   const guides = GUIDES.slice(0, 3);
-  const catKey = { 'car-parking-games': 'car', 'truck-parking-games': 'truck', 'parking-puzzle-games': 'puzzle', 'driving-games': 'driving' };
-  const catCount = (slug) => gamesByCategory(catKey[slug]).length;
+  const totalLevels = GAMES.reduce((sum, g) => sum + g.levelsCount, 0);
   const faq = [
     {
-      q: 'Are the games on GamesPlayLand free?',
-      a: 'Yes. Every game is free to play in full. There is no download, no account and no paywall.',
+      q: 'Are the parking games on GamesPlayLand free?',
+      a: 'Yes. Every game and every level is free to play in your browser with no downloads, no sign-up, and no paywall.',
     },
     {
-      q: 'Do I need to install anything?',
-      a: 'No. All games run in your browser using HTML canvas. Nothing is installed on your device.',
+      q: 'Do I need to install anything to play?',
+      a: 'No. All games run directly in modern desktop and mobile browsers using HTML5 Canvas. Nothing is installed on your device.',
     },
     {
       q: 'Can I play on a phone or tablet?',
-      a: 'Yes. The games detect touch devices and show on-screen steering and pedals. Parking Jam uses tap and drag, so it works particularly well on a phone.',
+      a: 'Yes. Touch devices automatically display on-screen steering and pedals for driving games. Parking Jam uses tap and drag controls, which work smoothly in portrait or landscape mode.',
+    },
+    {
+      q: 'What types of parking games are available?',
+      a: 'GamesPlayLand currently hosts three car parking games (30 levels), Truck Parking (5 levels), Bus Parking (5 levels), Parking Jam sliding-block puzzles (8 puzzles), and the Free Drive sandbox.',
     },
     {
       q: 'Is this the same Parking Fury as the 2016 browser game?',
-      a: 'No. That game was made by a different developer. Our Parking Fury is an original game with its own levels, physics and artwork, and we are not affiliated with the 2016 title.',
-    },
-    {
-      q: 'How many levels are there in total?',
-      a: 'Forty-nine across seven games at launch: 12 in Parking Fury, 10 in Parking Fury 2, 8 in Parking Fury 3, 5 each in Truck Parking and Bus Parking, 8 puzzles in Parking Jam and one open sandbox.',
+      a: 'No. That game was created by a different developer. Our Parking Fury titles are original in-house implementations with their own levels, physics, and artwork, and are not affiliated with the 2016 title.',
     },
     {
       q: 'Do the games save my progress?',
-      a: 'Stars and best times are stored in your browser’s local storage on the device you are using. There is no account and nothing is sent to a server.',
+      a: 'Best star ratings and times are stored locally in your browser on your current device. No account is created and nothing is sent to a server.',
     },
   ];
 
-  const body = `${breadcrumbs([{ label: 'Home', href: '/' }])}
-<section class="hero">
+  const body = `<section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Original games · Free to play</p>
-      <h1>Parking games worth the <em>squeeze</em>.</h1>
-      <p class="lead">Seven original browser games built around tight bays, honest handling and levels you can finish. No downloads, no sign-up, no fake player counts.</p>
+      <p class="eyebrow">Free browser parking games</p>
+      <h1>Play Free Online <em>Parking Games</em></h1>
+      <p class="lead">Discover car parking, truck parking, bus driving, and parking puzzle games directly in your browser. Zero downloads, no sign-up, and honest physics.</p>
       <div class="hero-actions">
-        <a class="btn" href="/${featured.slug}/">${ICONS.play} Play Parking Fury</a>
-        <a class="btn btn--ghost" href="#all-games">Browse all games ${ICONS.arrow}</a>
+        <a class="btn" href="/${featured.slug}/">${ICONS.play} Play Now</a>
+        <a class="btn btn--ghost" href="#featured-games">Browse all games ${ICONS.arrow}</a>
       </div>
       <ul class="hero-stats">
-        <li><b>7</b><span>Original games</span></li>
-        <li><b>49</b><span>Levels &amp; puzzles</span></li>
+        <li><b>${GAMES.length}</b><span>Original games</span></li>
+        <li><b>${totalLevels}</b><span>Levels &amp; puzzles</span></li>
         <li><b>0</b><span>Downloads</span></li>
       </ul>
     </div>
     <div class="hero-art">
       <a class="game-art" href="/${featured.slug}/" aria-label="Play ${esc(featured.name)}">
-        <img src="/assets/thumbs/${featured.slug}.png" alt="Parking Fury gameplay artwork showing a car in a tight parking bay" width="640" height="400" fetchpriority="high" decoding="async">
+        <img src="/assets/thumbs/${featured.slug}.jpg" alt="Realistic aerial view of ${esc(featured.name)} on GamesPlayLand" width="640" height="400" fetchpriority="high" decoding="async">
         <span class="play-orb" aria-hidden="true">${ICONS.play}</span>
       </a>
-      <div class="float-chip"><span class="dot" aria-hidden="true"></span> 12 hand-built levels</div>
+      <div class="float-chip"><span class="dot" aria-hidden="true"></span> ${featured.levelsCount} playable levels · free in browser</div>
     </div>
   </div>
 </section>
 
-<section class="section" id="all-games">
+<section class="section" id="featured-games">
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="eyebrow">The collection</p>
-        <h2>Seven games. One honest garage.</h2>
-        <p>Start with the car lots, graduate to the truck and bus, or switch off the clock and just drive.</p>
+        <p class="eyebrow">Featured collection</p>
+        <h2>Featured Parking Games</h2>
+        <p>Start with our flagship car lots, test your spatial timing with heavy rigs, or solve an untimed sliding puzzle.</p>
       </div>
       <a class="link-more" href="/best-parking-games/">How we pick games ${ICONS.arrow}</a>
     </div>
@@ -217,23 +231,50 @@ export function homePage() {
   </div>
 </section>
 
-<section class="section section--line">
+<section class="section section--line" id="car-parking">
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Browse by type</p>
-        <h2>Find the parking game you actually want</h2>
+        <p class="eyebrow">Car lots &amp; garages</p>
+        <h2>Car Parking Games</h2>
+        <p>Front-wheel-steered handling with a real wheelbase across daylight lots, night bays, and underground concrete garages.</p>
       </div>
+      <a class="link-more" href="/car-parking-games/">Explore car parking ${ICONS.arrow}</a>
     </div>
-    <div class="cat-grid">
-      ${CATEGORIES.map(
-        (cat, i) => `<a class="cat-card" href="/${cat.slug}/">
-        <span class="cat-index">0${i + 1}</span>
-        <h3>${esc(cat.name)}</h3>
-        <p>${esc(cat.short)}</p>
-        <span class="cat-arrow">${catCount(cat.slug)} game${catCount(cat.slug) === 1 ? '' : 's'} →</span>
-      </a>`,
-      ).join('')}
+    <div class="game-grid">
+      ${carGames.map((game, i) => gameCard(game, { badgeLime: i === 0 })).join('')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--line" id="truck-bus-parking">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Heavy vehicles</p>
+        <h2>Truck &amp; Bus Parking Games</h2>
+        <p>Wider turning circles, longer bodies, and tight loading docks built for patient, deliberate steering.</p>
+      </div>
+      <a class="link-more" href="/truck-parking-games/">Explore truck &amp; bus ${ICONS.arrow}</a>
+    </div>
+    <div class="game-grid game-grid--two">
+      ${heavyGames.map((game) => gameCard(game)).join('')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--line" id="puzzle-sandbox">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Logic &amp; open practice</p>
+        <h2>Parking Puzzle &amp; Driving Sandbox</h2>
+        <p>Prefer strategy over steering, or want to practice turns with no timer? Pick a mode below.</p>
+      </div>
+      <a class="link-more" href="/parking-puzzle-games/">Explore puzzles ${ICONS.arrow}</a>
+    </div>
+    <div class="game-grid game-grid--two">
+      ${[...puzzleGames, ...drivingGames].map((game) => gameCard(game)).join('')}
     </div>
   </div>
 </section>
@@ -242,37 +283,11 @@ export function homePage() {
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Why play here</p>
-        <h2>Small site. Real games.</h2>
-        <p>We would rather publish seven games that work than seventy embeds that might not load next month.</p>
+        <p class="eyebrow">Gameplay guides</p>
+        <h2>Learn controls, angles &amp; clean routes</h2>
+        <p>Practical guides written directly from our game layouts and validated level data.</p>
       </div>
-    </div>
-    <div class="trust-strip">
-      <div class="trust-item">
-        ${ICONS.shield}
-        <div><h3>Built in-house</h3><p>Every level, vehicle and pixel is ours. No third-party game frames, no reuploads, no licensing guesswork.</p></div>
-      </div>
-      <div class="trust-item">
-        ${ICONS.bolt}
-        <div><h3>Fast by default</h3><p>A lightweight canvas engine, no external fonts and no trackers. The game loads when you press play, not before.</p></div>
-      </div>
-      <div class="trust-item">
-        ${ICONS.gamepad}
-        <div><h3>Keyboard and touch</h3><p>WASD or arrows on desktop, large thumb controls on mobile. Every game is playable on a 320px screen.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--line">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Guides</p>
-        <h2>Get better, not just busy</h2>
-        <p>Control references, level breakdowns and the habits that separate a three-star park from a scratched bumper.</p>
-      </div>
-      <a class="link-more" href="/parking-fury-controls/">All guides ${ICONS.arrow}</a>
+      <a class="link-more" href="/guides/">All ${GUIDES.length} guides ${ICONS.arrow}</a>
     </div>
     <div class="feature-grid">
       ${guides
@@ -288,17 +303,43 @@ export function homePage() {
   </div>
 </section>
 
-${faqBlock(faq, 'Parking games, answered')}
+<section class="section section--line">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Why GamesPlayLand</p>
+        <h2>Why play at GamesPlayLand?</h2>
+        <p>Built for players who want fast-loading, reliable browser parking games without clutter or fake hype.</p>
+      </div>
+    </div>
+    <div class="trust-strip">
+      <div class="trust-item">
+        ${ICONS.shield}
+        <div><h3>Original &amp; verified</h3><p>Every game is built in-house with validated levels and solvable puzzles — no broken third-party embeds.</p></div>
+      </div>
+      <div class="trust-item">
+        ${ICONS.bolt}
+        <div><h3>Fast, lazy-loaded play</h3><p>Lightweight HTML5 canvas engines load only when you press Play, keeping pages quick on mobile and desktop.</p></div>
+      </div>
+      <div class="trust-item">
+        ${ICONS.gamepad}
+        <div><h3>No account required</h3><p>Play instantly with keyboard, gamepad, or touch controls. Your star progress saves locally in your browser.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+${faqBlock(faq, 'Frequently asked questions')}
 ${disclaimerBlock()}`;
 
   return layout({
-    title: 'Free Online Parking Games – Play Parking Fury',
+    title: 'Free Online Parking Games – Play Car, Truck & Bus Games',
     description:
-      'Play free original parking games in your browser. Parking Fury, night lots, truck and bus parking, car-jam puzzles and an open driving sandbox. No downloads, no sign-up.',
+      'Play free online parking games at GamesPlayLand. Explore car parking, truck parking, bus driving and parking puzzle games directly in your browser.',
     canonical: '/',
     active: '/',
-    preloadImage: '/assets/thumbs/parking-fury.png',
-    ogImage: '/assets/og/home.png',
+    preloadImage: '/assets/thumbs/parking-fury.jpg',
+    ogImage: '/assets/og/home.jpg',
     jsonLd: [orgJsonLd, websiteJsonLd, gameListJsonLd, faqJsonLd(faq)],
     children: body,
   });
@@ -363,7 +404,7 @@ function gameStage(game) {
   ${touch}
   <div class="game-loading" id="game-loading" hidden>Loading game…</div>
   <button class="game-facade" id="game-facade" type="button" aria-label="Play ${esc(game.name)} — ${esc(note)}">
-    <img src="/assets/thumbs/${game.slug}.png" alt="" width="640" height="400" fetchpriority="high" decoding="async">
+    <img src="/assets/thumbs/${game.slug}.jpg" alt="" width="640" height="400" fetchpriority="high" decoding="async">
     <span class="facade-inner">
       <span class="facade-play" aria-hidden="true">${ICONS.play}</span>
       <span class="facade-label">Play ${esc(game.name)}</span>
@@ -437,14 +478,14 @@ export function gamePage(game) {
       name: game.name,
       description: game.description,
       url: abs(`/${game.slug}/`),
-      image: abs(`/assets/og/${game.slug}.png`),
+      image: abs(`/assets/og/${game.slug}.jpg`),
       genre: game.mode === 'puzzle' ? ['Puzzle', 'Logic'] : ['Parking', 'Driving', 'Casual'],
       gamePlatform: ['Web browser', 'Desktop', 'Mobile'],
       operatingSystem: 'Any modern browser',
       applicationCategory: 'Game',
       playMode: 'SinglePlayer',
-      numberOfPlayers: 1,
-      inLanguage: 'en',
+      numberOfPlayers: { '@type': 'QuantitativeValue', value: 1 },
+      inLanguage: SITE.locale,
       datePublished: game.published,
       dateModified: game.updated,
       author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
@@ -486,7 +527,7 @@ export function gamePage(game) {
               .join('')}
           </ul>
         </div>
-        ${game.mode === 'sandbox' ? '' : starsRulePanel()}
+        ${game.mode === 'sandbox' ? '' : starsRulePanel(game)}
         <div class="panel">
           <h2>More games</h2>
           <ul class="aside-links">
@@ -590,9 +631,9 @@ ${disclaimerBlock()}
     description: game.description,
     canonical: `/${game.slug}/`,
     active: `/${category.slug}/`,
-    ogImage: `/assets/og/${game.slug}.png`,
+    ogImage: `/assets/og/${game.slug}.jpg`,
     ogType: 'website',
-    preloadImage: `/assets/thumbs/${game.slug}.png`,
+    preloadImage: `/assets/thumbs/${game.slug}.jpg`,
     jsonLd,
     children: body,
   });
@@ -744,7 +785,79 @@ ${disclaimerBlock()}`;
     description: cat.description,
     canonical: `/${cat.slug}/`,
     active: `/${cat.slug}/`,
-    ogImage: games[0] ? `/assets/og/${games[0].slug}.png` : '/assets/og/home.png',
+    ogImage: games[0] ? `/assets/og/${games[0].slug}.jpg` : '/assets/og/home.jpg',
+    jsonLd,
+    children: body,
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* Guides index                                                        */
+/* ------------------------------------------------------------------ */
+
+export function guidesIndexPage() {
+  const crumbs = [
+    { label: 'Home', href: '/' },
+    { label: 'Guides', href: '/guides/' },
+  ];
+
+  const jsonLd = [
+    breadcrumbJsonLd(crumbs),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Parking Game Guides, Controls & Walkthroughs',
+      description:
+        'Original parking game guides from GamesPlayLand: controls, tips, level breakdowns, walkthroughs, and free game comparisons.',
+      url: abs('/guides/'),
+      isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: GUIDES.map((guide, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: guide.name,
+          url: abs(`/${guide.slug}/`),
+        })),
+      },
+    },
+  ];
+
+  const body = `${breadcrumbs(crumbs)}
+<section class="page-head page-head--art">
+  <div class="container">
+    <p class="eyebrow">Guides &amp; walkthroughs</p>
+    <h1>Parking Game Guides &amp; Walkthroughs</h1>
+    <p class="lead">Controls references, level breakdowns, practical tips, and honest game comparisons written directly from the playable GamesPlayLand library.</p>
+    <div class="page-meta">
+      <span class="chip">${ICONS.levels}${GUIDES.length} original guides</span>
+      <span class="chip">${ICONS.gamepad}Verified against live builds</span>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="feature-grid">
+      ${GUIDES.map(
+        (guide, i) => `<a class="feature-card" href="/${guide.slug}/" style="text-decoration:none;">
+        <span class="feature-num">0${i + 1} · ${esc(guide.readingTime)}</span>
+        <h3>${esc(guide.name)}</h3>
+        <p>${esc(guide.description)}</p>
+        <span class="cat-arrow" style="display:inline-block;margin-top:12px;">Read guide →</span>
+      </a>`,
+      ).join('')}
+    </div>
+  </div>
+</section>
+${relatedGamesBlock(['parking-fury', 'truck-parking', 'parking-jam'], 'Practice in a game')}`;
+
+  return layout({
+    title: 'Parking Game Guides, Controls & Walkthroughs',
+    description:
+      'Original parking game guides from GamesPlayLand. Learn keyboard and touch controls, level layouts, 3-star strategies, and how to pick the right browser parking game.',
+    canonical: '/guides/',
+    active: '/guides/',
+    ogImage: '/assets/og/guides.jpg',
     jsonLd,
     children: body,
   });
@@ -754,12 +867,24 @@ ${disclaimerBlock()}`;
 /* Guide                                                               */
 /* ------------------------------------------------------------------ */
 
+function guideCta(guide) {
+  if (guide.slug === 'best-parking-games') {
+    return { href: '/car-parking-games/', label: 'Browse Car Parking Games' };
+  }
+  if (guide.slug === 'games-like-parking-fury') {
+    return { href: '/#featured-games', label: 'Explore All Games' };
+  }
+  return { href: '/parking-fury/', label: 'Practice in Parking Fury' };
+}
+
 export function guidePage(guide) {
   const crumbs = [
     { label: 'Home', href: '/' },
-    { label: 'Guides', href: '/best-parking-games/' },
+    { label: 'Guides', href: '/guides/' },
     { label: guide.name, href: `/${guide.slug}/` },
   ];
+  const cta = guideCta(guide);
+  const guideOg = '/assets/og/guides.jpg';
 
   const jsonLd = [
     breadcrumbJsonLd(crumbs),
@@ -772,8 +897,8 @@ export function guidePage(guide) {
       mainEntityOfPage: abs(`/${guide.slug}/`),
       datePublished: guide.updated,
       dateModified: guide.updated,
-      inLanguage: 'en',
-      image: abs('/assets/og/home.png'),
+      inLanguage: SITE.locale,
+      image: abs(guideOg),
       author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
       publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url, logo: { '@type': 'ImageObject', url: abs('/assets/icons/icon-512.png') } },
     },
@@ -804,8 +929,8 @@ export function guidePage(guide) {
             .join('')}
         </div>
         <div class="article-foot">
-          <p style="color:var(--muted);font-size:.86rem;margin-bottom:12px;">Written and tested by the GamesPlayLand team. Every level reference matches the current build.</p>
-          <a class="btn btn--ghost btn--sm" href="/parking-fury/">${ICONS.play} Practise in Parking Fury</a>
+          <p style="color:var(--muted);font-size:.86rem;margin-bottom:12px;">Written and verified by the GamesPlayLand team. Every level reference matches the current build.</p>
+          <a class="btn btn--ghost btn--sm" href="${cta.href}">${ICONS.play} ${esc(cta.label)}</a>
         </div>
       </article>
       <aside class="toc" aria-label="On this page">
@@ -845,8 +970,8 @@ ${relatedGamesBlock(guide.relatedGames, 'Play the games in this guide')}
     title: guide.title,
     description: guide.description,
     canonical: `/${guide.slug}/`,
-    active: '/best-parking-games/',
-    ogImage: '/assets/og/home.png',
+    active: '/guides/',
+    ogImage: guideOg,
     ogType: 'article',
     jsonLd,
     children: body,
@@ -864,14 +989,16 @@ export function searchPage() {
       url: `/${g.slug}/`,
       kind: g.mode === 'puzzle' ? 'Puzzle' : g.mode === 'sandbox' ? 'Sandbox' : 'Parking game',
       text: `${g.cardBlurb} ${g.categoryLabel}`,
-      image: `/assets/thumbs/${g.slug}.png`,
+      image: `/assets/thumbs/${g.slug}.jpg`,
     })),
     ...CATEGORIES.map((c) => ({ title: c.name, url: `/${c.slug}/`, kind: 'Category', text: c.short, image: '' })),
     ...GUIDES.map((g) => ({ title: g.name, url: `/${g.slug}/`, kind: 'Guide', text: g.description, image: '' })),
+    { title: 'All Guides', url: '/guides/', kind: 'Category', text: 'Browse all parking game guides, controls, tips, and walkthroughs.', image: '' },
     { title: 'About us', url: '/about-us/', kind: 'Page', text: 'How GamesPlayLand builds and tests its games.', image: '' },
     { title: 'Contact', url: '/contact-us/', kind: 'Page', text: 'Get in touch with the GamesPlayLand team.', image: '' },
     { title: 'Privacy policy', url: '/privacy-policy/', kind: 'Page', text: 'What we store and what we do not.', image: '' },
     { title: 'Terms of use', url: '/terms-of-use/', kind: 'Page', text: 'The rules for using this site.', image: '' },
+    { title: 'Disclaimer', url: '/disclaimer/', kind: 'Page', text: 'Original-game notice and non-affiliation disclaimer.', image: '' },
   ];
 
   const body = `${breadcrumbs([{ label: 'Home', href: '/' }, { label: 'Search', href: '/search/' }])}
@@ -879,7 +1006,7 @@ export function searchPage() {
   <div class="container">
     <p class="eyebrow">Search</p>
     <h1>Find a game or guide</h1>
-    <p class="lead">Search the seven games, four categories and six guides. Everything is on this site — no external results.</p>
+    <p class="lead">Search all ${GAMES.length} games, ${CATEGORIES.length} categories, and ${GUIDES.length} guides. Everything stays on this site — no external results.</p>
     <div class="mt-3">
       <form class="search-box" role="search" action="/search/" method="get">
         ${ICONS.search}
@@ -926,7 +1053,7 @@ const TRUST = {
     sections: [
       {
         heading: 'Why parking games',
-        body: `<p>Parking is a rare kind of game design problem. The rules fit in a sentence, the failure state is obvious, and the skill is genuinely transferable. It also scales: a tight bay in a quiet lot is a different challenge from an eleven-metre bus in a night depot, using the same core physics.</p>
+        body: `<p>Parking is a rare kind of game design problem. The rules fit in a sentence, the failure state is obvious, and the skill is genuinely transferable. It also scales: a tight bay in a quiet lot is a different challenge from a 36-foot bus in a night depot, using the same core physics.</p>
 <p>We started with one question: what if the car actually behaved like a car? That decision — a front-wheel-steered bicycle model rather than an arcade rotation — shaped every level that followed.</p>`,
       },
       {
@@ -975,7 +1102,7 @@ const TRUST = {
       {
         heading: 'Email',
         body: `<p><a href="mailto:${SITE.email}">${SITE.email}</a></p>
-<p>We aim to reply within three working days. Bug reports with your browser, device and the level number are much easier to act on.</p>`,
+<p>We aim to reply within three business days. Bug reports with your browser, device and the level number are much easier to act on.</p>`,
       },
       {
         heading: 'What to include in a bug report',
@@ -988,7 +1115,7 @@ const TRUST = {
       },
       {
         heading: 'Corrections and permissions',
-        body: `<p>If you believe content on this site is inaccurate, or if you have a rights concern, email us with the URL and a short explanation. Rights enquiries are treated as a priority.</p>
+        body: `<p>If you believe content on this site is inaccurate, or if you have a rights concern, email us with the URL and a short explanation. Rights inquiries are treated as a priority.</p>
 <p>We do not accept guest posts, paid link insertions or sponsored game listings.</p>`,
       },
       {
@@ -999,7 +1126,7 @@ const TRUST = {
     faq: [
       {
         q: 'How quickly do you reply?',
-        a: 'Usually within three working days. Rights and security reports are prioritised.',
+        a: 'Usually within three business days. Rights and security reports are prioritized.',
       },
       {
         q: 'Do you accept game submissions?',
@@ -1066,7 +1193,7 @@ const TRUST = {
   'terms-of-use': {
     name: 'Terms of Use',
     title: 'Terms of Use – GamesPlayLand',
-    description: 'The terms for using GamesPlayLand: personal play licence, acceptable use, intellectual property, availability and liability.',
+    description: 'The terms for using GamesPlayLand: personal play license, acceptable use, intellectual property, availability, and liability.',
     h1: 'Terms of Use',
     kicker: 'Last updated 13 November 2026',
     intro: 'These terms cover your use of GamesPlayLand. They are written to be readable, but they are still a legal agreement.',
@@ -1106,7 +1233,7 @@ const TRUST = {
     faq: [
       {
         q: 'Can I embed your games on my site?',
-        a: 'Not without written permission. The games and their code are copyrighted, and we do not offer an embed programme.',
+        a: 'Not without written permission. The games and their code are copyrighted, and we do not offer an embed program.',
       },
       {
         q: 'Can I use a screenshot in a review?',
@@ -1118,11 +1245,57 @@ const TRUST = {
       },
     ],
   },
+  disclaimer: {
+    name: 'Disclaimer',
+    title: 'Disclaimer – Original Games & Non-Affiliation',
+    description: 'Plain-language disclaimer for GamesPlayLand: original game notice, non-affiliation statement, accuracy of gameplay guides, and external links.',
+    h1: 'Disclaimer',
+    kicker: 'Last updated December 22, 2026',
+    intro: 'GamesPlayLand publishes original browser-based parking games and supporting gameplay guides. This page explains what we own, what we are not affiliated with, and the limits of the information on the site.',
+    sections: [
+      {
+        heading: 'Original games and non-affiliation',
+        body: `<p>Every playable game currently published on GamesPlayLand is an original in-house implementation with its own level data, physics code, and procedurally generated artwork. We do not reupload, mirror, or embed third-party games without authorization.</p>
+<p>GamesPlayLand is <strong>not</strong> affiliated with, sponsored by, endorsed by, or connected to the 2016 browser game <em>Parking Fury</em> (developed by Andriy Pidvirnyy) or any other developer, publisher, or trademark holder with a similar title. All third-party product and game names mentioned for comparison or disambiguation belong to their respective owners.</p>`,
+      },
+      {
+        heading: 'No fabricated metrics or guarantees',
+        body: `<p>We do not publish fake player counts, fabricated user ratings, or unverified download numbers. Browser compatibility and level reachability are tested against our current build, but performance depends on your device, browser version, and network connection.</p>`,
+      },
+      {
+        heading: 'Informational guides',
+        body: `<p>Controls references, par times, walkthroughs, and tips reflect the GamesPlayLand games hosted on this domain. They are provided for entertainment and informational purposes only and do not apply to similarly named games hosted elsewhere.</p>`,
+      },
+      {
+        heading: 'No warranties',
+        body: `<p>All games and content are provided “as is” without warranties of any kind. We may update, move, or retire games or pages as the platform evolves.</p>`,
+      },
+      {
+        heading: 'Rights concerns and contact',
+        body: `<p>If you have a question about intellectual property, attribution, or accuracy on any page, email <a href="mailto:${SITE.email}">${SITE.email}</a> with the relevant URL. Rights inquiries are reviewed promptly.</p>`,
+      },
+    ],
+    faq: [
+      {
+        q: 'Is GamesPlayLand affiliated with the 2016 Parking Fury game?',
+        a: 'No. Our games are original implementations and have no connection to the 2016 game by Andriy Pidvirnyy or any other publisher.',
+      },
+      {
+        q: 'Do you host third-party games?',
+        a: 'No. All games currently live on GamesPlayLand are original in-house browser games. Future third-party additions would require documented licensing and attribution.',
+      },
+      {
+        q: 'Where should I report a rights concern?',
+        a: `Email ${SITE.email} with the page URL and a brief description of your concern.`,
+      },
+    ],
+  },
 };
 
 export function trustPage(slug) {
   const page = TRUST[slug];
   if (!page) throw new Error(`Unknown trust page: ${slug}`);
+  const sectionsWithIds = page.sections.map((s) => ({ ...s, id: s.id || slugify(s.heading) }));
   const crumbs = [
     { label: 'Home', href: '/' },
     { label: page.name, href: `/${slug}/` },
@@ -1139,11 +1312,11 @@ export function trustPage(slug) {
   <div class="container">
     <div class="article-layout">
       <article class="prose">
-        ${page.sections.map((s) => `<h2>${esc(s.heading)}</h2>${s.body}`).join('')}
+        ${sectionsWithIds.map((s) => `<h2 id="${s.id}">${esc(s.heading)}</h2>${s.body}`).join('')}
       </article>
       <aside class="toc" aria-label="On this page">
         <h2>On this page</h2>
-        <ol>${page.sections.map((s) => `<li><a href="#">${esc(s.heading)}</a></li>`).join('')}</ol>
+        <ol>${sectionsWithIds.map((s) => `<li><a href="#${s.id}">${esc(s.heading)}</a></li>`).join('')}</ol>
       </aside>
     </div>
   </div>
@@ -1154,6 +1327,7 @@ ${faqBlock(page.faq, 'Quick answers')}`;
     title: page.title,
     description: page.description,
     canonical: `/${slug}/`,
+    active: slug === 'about-us' ? '/about-us/' : '',
     jsonLd: [breadcrumbJsonLd(crumbs), faqJsonLd(page.faq)],
     children: body,
   });
@@ -1179,7 +1353,7 @@ export function notFoundPage() {
         ${GAMES.slice(0, 3)
           .map(
             (game) => `<a class="related-card" href="/${game.slug}/">
-          <img src="/assets/thumbs/${game.slug}.png" alt="" width="640" height="400" loading="lazy">
+          <img src="/assets/thumbs/${game.slug}.jpg" alt="" width="640" height="400" loading="lazy">
           <span><b>${esc(game.name)}</b><span>${esc(game.categoryLabel)}</span></span>
         </a>`,
           )

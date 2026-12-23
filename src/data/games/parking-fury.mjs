@@ -27,7 +27,7 @@ export const PARKING_FURY = {
   players: '1 player',
   levelsCount: 12,
   intro: `Parking Fury is a top-down parking challenge built for people who think they are good at reversing. You get one sedan, twelve crowded lots and a damage meter that fills every time metal meets concrete. Slot the car into the glowing bay, keep the paint clean and move on before the clock eats your star rating.`,
-  about: `<p>Every level is a small, hand-built car park. There is no traffic, no timer counting down to zero and no hidden physics trickery: just a car with believable momentum, a marked bay and a lot full of parked cars, pillars, cones and walls.</p>
+  about: `<p>Every level is a small, hand-built parking lot. There is no traffic, no timer counting down to zero and no hidden physics trickery: just a car with believable momentum, a marked bay and a lot full of parked cars, pillars, cones and walls.</p>
 <p>The challenge comes from geometry. The car steers like a real front-wheel-steered vehicle, which means it pivots around a turning circle rather than rotating on the spot. A bay that looks simple from above can demand a wide approach, a pause and a short reverse. Hit something and the damage bar jumps; fill it and the run is over.</p>
 <p>Each of the twelve levels introduces one idea at a time — an angled bay, a tight corridor, a pillar, a row with a single gap — and the final exam combines all of them. Your best stars and times are stored in your browser, so you can leave and come back without losing progress.</p>`,
   howTo: [
@@ -51,7 +51,7 @@ export const PARKING_FURY = {
   features: [
     {
       title: 'Twelve hand-built levels',
-      text: 'Every lot is designed around one specific parking problem, from a simple nose-in bay to a one-car gap between two neighbours.',
+      text: 'Every lot is designed around one specific parking problem, from a simple nose-in bay to a one-car gap between two neighbors.',
     },
     {
       title: 'Believable car handling',
@@ -88,7 +88,7 @@ export const PARKING_FURY = {
       text: 'A short straight reverse is often cleaner than a wide forward arc. Stop, select reverse, straighten the wheel, then back in slowly.',
     },
     {
-      title: 'Aim for the centre line',
+      title: 'Aim for the center line',
       text: 'Do not aim at the bay opening; aim at the middle of the bay. Your brain corrects toward whatever point you fix on.',
     },
     {
@@ -125,15 +125,15 @@ export const PARKING_FURY = {
   levelFocus: [
     { n: 1, name: 'First Day', focus: 'Straight approach and a simple nose-in bay', par: '35s' },
     { n: 2, name: 'Around the Block', focus: 'Reading a route around a central island', par: '42s' },
-    { n: 3, name: 'Tight Neighbours', focus: 'A bay between two parked cars', par: '50s' },
+    { n: 3, name: 'Tight Neighbors', focus: 'A bay between two parked cars', par: '50s' },
     { n: 4, name: 'Cone Alley', focus: 'Lane discipline with cone markers', par: '45s' },
     { n: 5, name: 'Full House', focus: 'Finding the only free space in a row', par: '48s' },
-    { n: 6, name: 'Tight Squeeze', focus: 'An eight-metre corridor', par: '42s' },
+    { n: 6, name: 'Tight Squeeze', focus: 'An eight-meter corridor', par: '42s' },
     { n: 7, name: 'Pillar Park', focus: 'Blind rear corners around concrete pillars', par: '45s' },
     { n: 8, name: 'S-Bend', focus: 'Two staggered walls and a late exit', par: '50s' },
     { n: 9, name: 'Tight Row', focus: 'Reversing into a packed row', par: '48s' },
     { n: 10, name: 'Double Back', focus: 'A barrier that forces the long route', par: '55s' },
-    { n: 11, name: 'Narrow Entry', focus: 'A 5.5-metre gap in a wall', par: '55s' },
+    { n: 11, name: 'Narrow Entry', focus: 'A 5.5-meter gap in a wall', par: '55s' },
     { n: 12, name: 'Final Exam', focus: 'Pillars, cones and a one-car gap', par: '60s' },
   ],
   related: ['parking-fury-2', 'parking-fury-3', 'truck-parking', 'bus-parking', 'parking-jam', 'free-drive'],

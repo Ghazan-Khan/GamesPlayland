@@ -7,7 +7,7 @@ export const FREE_DRIVE = {
   h1: 'Free Drive – Play the Open Lot Sandbox',
   title: 'Free Drive – Open Lot Driving Sandbox',
   description:
-    'A free open-lot driving sandbox. No timer, no target bay, no pressure. Practise turns, reverses and tight gaps in your browser on desktop or mobile.',
+    'A free open-lot driving sandbox. No timer, no target bay, no pressure. Practice turns, reverses and tight gaps in your browser on desktop or mobile.',
   kicker: 'Open lot sandbox',
   cardBlurb:
     'No timer, no bay, no score. Just an open yard, a car and as long as you need to get the basics right.',
@@ -29,13 +29,13 @@ export const FREE_DRIVE = {
   intro: `Free Drive is the practice room. It is the same car, the same handling and the same yard furniture as the main games, with the timer, the target bay and the damage meter switched off. Drive, reverse, park badly, try again.`,
   about: `<p>Most parking games tell you what to do and then punish you for doing it slowly. Free Drive does neither. There is one large yard, a handful of parked cars, two cone lines and a barrier, and no objective at all.</p>
 <p>That makes it the best place to learn the handling model before you take on <a href="/parking-fury/">Parking Fury</a>. You can feel how the nose swings, how early the rear axle cuts in and how much space a full-lock turn actually needs, without a damage bar filling up while you work it out.</p>
-<p>It is also the closest thing on the site to a pure driving toy. If you just want to cruise around a car park for five minutes, that is a perfectly good use of it.</p>`,
+<p>It is also the closest thing on the site to a pure driving toy. If you just want to cruise around a parking lot for five minutes, that is a perfectly good use of it.</p>`,
   howTo: [
     'Press play. The yard loads with your car already facing the open lane.',
-    'There is no objective. Use the space to practise whatever you want to improve.',
+    'There is no objective. Use the space to practice whatever you want to improve.',
     'Use the respawn button if you get wedged against a wall or want to start from a clean position.',
     'Try the three drills below: a full-lock circle, a straight reverse and a two-space park.',
-    'When you are ready for a scored challenge, open Parking Fury and apply what you have practised.',
+    'When you are ready for a scored challenge, open Parking Fury and apply what you have practiced.',
   ],
   controls: [
     { action: 'Accelerate', keys: 'W or Arrow Up' },
@@ -59,7 +59,7 @@ export const FREE_DRIVE = {
     },
     {
       title: 'Obstacles to learn around',
-      text: 'Parked cars, a barrier and two cone lines give you reference points for real manoeuvres.',
+      text: 'Parked cars, a barrier and two cone lines give you reference points for real maneuvers.',
     },
     {
       title: 'Instant respawn',
@@ -77,14 +77,14 @@ export const FREE_DRIVE = {
     },
     {
       title: 'Drill two: the straight reverse',
-      text: 'Pick a lane line, reverse along it for ten metres and stop. Repeat until you can hold the line without steering corrections.',
+      text: 'Pick a lane line, reverse along it for ten meters and stop. Repeat until you can hold the line without steering corrections.',
     },
     {
       title: 'Drill three: the two-space park',
       text: 'Approach a gap between two parked cars, stop alongside the front one, then reverse in with one steering input. Repeat from both sides.',
     },
     {
-      title: 'Practise the pause',
+      title: 'Practice the pause',
       text: 'Stopping completely before a correction is the single biggest improvement most players can make. The yard is the place to build the habit.',
     },
     {
@@ -95,7 +95,7 @@ export const FREE_DRIVE = {
   faq: [
     {
       q: 'Is there a goal in Free Drive?',
-      a: 'No. It is a sandbox. You can drive, reverse, practise parking or simply cruise around the yard.',
+      a: 'No. It is a sandbox. You can drive, reverse, practice parking or simply cruise around the yard.',
     },
     {
       q: 'Does Free Drive save anything?',
@@ -103,7 +103,7 @@ export const FREE_DRIVE = {
     },
     {
       q: 'Is it good practice for Parking Fury?',
-      a: 'Yes. The car, handling and collision behaviour are identical, so the habits you build here transfer directly.',
+      a: 'Yes. The car, handling and collision behavior are identical, so the habits you build here transfer directly.',
     },
     {
       q: 'Can I play it on mobile?',

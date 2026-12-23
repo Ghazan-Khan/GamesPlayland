@@ -5,23 +5,36 @@
 import { Canvas } from './png.mjs';
 import { glyph, GLYPH_W, GLYPH_H, measureText } from './font.mjs';
 
-const BRAND = '#c6ff2e';
+const BRAND = '#ff8a3d';
 
 export const THEMES = {
-  day: { bgTop: '#12202c', bgBottom: '#070b10', road: '#1b2733', roadEdge: '#26374a', accent: '#c6ff2e', secondary: '#39d0ff' },
-  night: { bgTop: '#0c1424', bgBottom: '#05070d', road: '#141d2b', roadEdge: '#1e2c40', accent: '#c6ff2e', secondary: '#7b5cff' },
-  garage: { bgTop: '#191d20', bgBottom: '#0a0c0e', road: '#20262a', roadEdge: '#2c343a', accent: '#c6ff2e', secondary: '#ffb02e' },
-  puzzle: { bgTop: '#0f1a1c', bgBottom: '#060a0b', road: '#182325', roadEdge: '#233234', accent: '#c6ff2e', secondary: '#39d0ff' },
-  sandbox: { bgTop: '#101b26', bgBottom: '#070a0f', road: '#1a2634', roadEdge: '#25364a', accent: '#c6ff2e', secondary: '#ff7a45' },
+  day: { bgTop: '#162442', bgBottom: '#0b1020', road: '#1c2b48', roadEdge: '#2a3e64', accent: '#ff8a3d', secondary: '#38bdf8' },
+  night: { bgTop: '#0f1833', bgBottom: '#070c18', road: '#162242', roadEdge: '#24355e', accent: '#ff8a3d', secondary: '#818cf8' },
+  garage: { bgTop: '#1b2234', bgBottom: '#0b1020', road: '#222b40', roadEdge: '#323f5c', accent: '#ff8a3d', secondary: '#fbbf24' },
+  puzzle: { bgTop: '#132638', bgBottom: '#09111f', road: '#1c3246', roadEdge: '#2b4761', accent: '#ff8a3d', secondary: '#2dd4bf' },
+  sandbox: { bgTop: '#142442', bgBottom: '#0b1020', road: '#1d3252', roadEdge: '#2b476e', accent: '#ff8a3d', secondary: '#38bdf8' },
 };
 
 /* ------------------------------------------------------------------ */
 /* Text helpers                                                        */
 /* ------------------------------------------------------------------ */
 
+function cleanArtText(text) {
+  return String(text || '')
+    .replace(/[–—]/g, '-')
+    .replace(/·/g, ' / ')
+    .replace(/×/g, 'X')
+    .replace(/[’‘]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/[^A-Z0-9 .,\-!?:/&'"+()%]/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toUpperCase();
+}
+
 export function drawText(c, text, x, y, scale, color, opts = {}) {
   const { tracking = 1, align = 'left', alpha = 1 } = opts;
-  const str = String(text).toUpperCase();
+  const str = cleanArtText(text);
   const w = measureText(str, scale, tracking);
   let cx = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
   const col = color.startsWith('#')
@@ -251,8 +264,8 @@ export function renderThumb(game) {
   const kicker = (game.kicker || 'PARKING GAME').toUpperCase();
   drawText(c, kicker, W * 0.058, H * 0.735, 3, t.accent, { tracking: 3 });
 
-  // title (wrap up to 2 lines)
-  const words = String(game.title).toUpperCase().split(' ');
+  // title (use short clean game name, wrap up to 2 lines)
+  const words = cleanArtText(game.name || game.title).split(' ');
   const lines = [];
   let line = '';
   for (const word of words) {
@@ -308,7 +321,7 @@ export function renderBanner({ title, kicker, subtitle, theme = 'day', motif = '
 
   if (kicker) drawText(c, kicker.toUpperCase(), W * 0.06, H * 0.33, 5, t.accent, { tracking: 4 });
 
-  const words = String(title).toUpperCase().split(' ');
+  const words = cleanArtText(title).split(' ');
   const lines = [];
   let line = '';
   for (const word of words) {
@@ -355,12 +368,12 @@ export function renderIcon(size = 512) {
     'rgba(10,14,20,0.18)',
   );
   // bold P
-  drawText(c, 'P', S * 0.3, S * 0.24, Math.round(S / 7), '#0a0e14', { tracking: 0 });
+  drawText(c, 'P', S * 0.3, S * 0.24, Math.round(S / 7), '#0b1020', { tracking: 0 });
   return c.downsample(2);
 }
 
 export const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#c6ff2e"/>
-  <path d="M22 46V18h13a10 10 0 0 1 0 20h-7v8z" fill="#0a0e14"/>
-  <path d="M28 24h6a4 4 0 0 1 0 8h-6z" fill="#c6ff2e"/>
+  <rect width="64" height="64" rx="14" fill="#ff8a3d"/>
+  <path d="M22 46V18h13a10 10 0 0 1 0 20h-7v8z" fill="#0b1020"/>
+  <path d="M28 24h6a4 4 0 0 1 0 8h-6z" fill="#ff8a3d"/>
 </svg>`;

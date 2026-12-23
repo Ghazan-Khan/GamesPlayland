@@ -57,8 +57,8 @@ export const GUIDES = [
         id: 'habits',
         heading: 'Three control habits that fix most failed parks',
         body: `<ol>
-<li><strong>Tap, do not hold.</strong> The accelerator is sensitive at low speed. Two short taps give you a metre of movement; holding it gives you four before you can react.</li>
-<li><strong>Straighten before you stop.</strong> Releasing the steering pad centres the wheels over about half a second. If you stop mid-turn, the car stays angled and the bay will reject it.</li>
+<li><strong>Tap, do not hold.</strong> The accelerator is sensitive at low speed. Two short taps give you a meter of movement; holding it gives you four before you can react.</li>
+<li><strong>Straighten before you stop.</strong> Releasing the steering pad centers the wheels over about half a second. If you stop mid-turn, the car stays angled and the bay will reject it.</li>
 <li><strong>Restart early.</strong> R is instant. A run that has already collected damage is worth less than a clean retry, so use the key the moment the angle goes wrong.</li>
 </ol>
 <p>If the car feels twitchy, check that you are not holding a steering key while braking. The game applies both inputs, which tightens the turn far more than most players expect.</p>`,
@@ -101,15 +101,15 @@ export const GUIDES = [
       {
         id: 'speed',
         heading: '1–3: Control the speed before the angle',
-        body: `<p><strong>Slow is fast.</strong> A car moving at walking pace can be stopped inside half a metre. A car rolling at 15 km/h needs three metres. Most failed parks happen because the driver is still moving when the bay arrives.</p>
+        body: `<p><strong>Slow is fast.</strong> A car moving at walking pace can be stopped inside half a meter. A car rolling at 15 km/h needs three meters. Most failed parks happen because the driver is still moving when the bay arrives.</p>
 <p><strong>Brake in a straight line.</strong> Braking while turning shifts weight and widens your path. Slow down first, then turn. It feels slower and it is consistently quicker over a whole level.</p>
-<p><strong>Use the handbrake to settle.</strong> A tap of Space at low speed stops the car without the nose dipping. That keeps your aim steady when you are lining up the final metre.</p>`,
+<p><strong>Use the handbrake to settle.</strong> A tap of Space at low speed stops the car without the nose dipping. That keeps your aim steady when you are lining up the final meter.</p>`,
       },
       {
         id: 'angle',
         heading: '4–6: Get the approach angle right',
         body: `<p><strong>Line up before you turn.</strong> Give yourself a full car width on the outside of every turn. The rear axle follows a tighter path than the nose, so a late turn clips whatever is beside the bay.</p>
-<p><strong>Aim at the centre of the bay, not the opening.</strong> Your hands correct toward whatever point you fix on. Aim for the middle of the slot and the car naturally straightens as it enters.</p>
+<p><strong>Aim at the center of the bay, not the opening.</strong> Your hands correct toward whatever point you fix on. Aim for the middle of the slot and the car naturally straightens as it enters.</p>
 <p><strong>One correction per approach.</strong> A single deliberate reverse beats three small steering adjustments. Each correction adds time and risk, and the second correction usually undoes the first.</p>`,
       },
       {
@@ -132,7 +132,7 @@ export const GUIDES = [
         body: `<p>If you want to improve outside a scored level, open <a href="/free-drive/">Free Drive</a> and run three drills:</p>
 <ul>
 <li>Ten full-lock circles at walking pace, five in each direction.</li>
-<li>Ten straight reverses along a lane line, stopping within half a metre of the same point each time.</li>
+<li>Ten straight reverses along a lane line, stopping within half a meter of the same point each time.</li>
 <li>Ten two-space parks, alternating sides, each with a single steering input.</li>
 </ul>
 <p>Twenty minutes of that is worth more than an hour of retrying level twelve. The handling model is identical, so the improvement carries over immediately.</p>`,
@@ -145,7 +145,7 @@ export const GUIDES = [
       },
       {
         q: 'Why do I keep hitting the car next to the bay?',
-        a: 'You are turning too late. Start the turn a full car width earlier and keep the outside line until the rear axle has cleared the neighbouring car.',
+        a: 'You are turning too late. Start the turn a full car width earlier and keep the outside line until the rear axle has cleared the neighboring car.',
       },
       {
         q: 'Is it faster to drive in nose-first or reverse in?',
@@ -180,13 +180,13 @@ export const GUIDES = [
 <tbody>
 <tr><td>1</td><td>First Day</td><td>35s</td><td>A straight approach and a simple nose-in bay</td></tr>
 <tr><td>2</td><td>Around the Block</td><td>42s</td><td>Reading a route around a central island</td></tr>
-<tr><td>3</td><td>Tight Neighbours</td><td>50s</td><td>A bay between two parked cars</td></tr>
+<tr><td>3</td><td>Tight Neighbors</td><td>50s</td><td>A bay between two parked cars</td></tr>
 <tr><td>4</td><td>Cone Alley</td><td>45s</td><td>Lane discipline with cone markers</td></tr>
 </tbody>
 </table>
 <p><strong>First Day</strong> is a free lesson. Drive the lane, turn once and stop in the bay. If you damage the car here, you are steering too late.</p>
 <p><strong>Around the Block</strong> adds a central island. The instinct is to cut left of it; the clean line is to go around the right and approach the bay from below. Take the long way.</p>
-<p><strong>Tight Neighbours</strong> is the first genuine test. Two cars flank the bay, so the approach has to be square. Stop alongside the front neighbour, reverse in with one steering input, then straighten.</p>
+<p><strong>Tight Neighbors</strong> is the first genuine test. Two cars flank the bay, so the approach has to be square. Stop alongside the front neighbor, reverse in with one steering input, then straighten.</p>
 <p><strong>Cone Alley</strong> is not about the cones. It is about holding a lane. The cones mark a corridor; the walls behind them are what damage the car. Keep the wheel straight until you are past the last cone.</p>`,
       },
       {
@@ -196,13 +196,13 @@ export const GUIDES = [
 <thead><tr><th>#</th><th>Level</th><th>Par</th><th>What it tests</th></tr></thead>
 <tbody>
 <tr><td>5</td><td>Full House</td><td>48s</td><td>Finding the only free space in a row</td></tr>
-<tr><td>6</td><td>Tight Squeeze</td><td>42s</td><td>An eight-metre corridor</td></tr>
+<tr><td>6</td><td>Tight Squeeze</td><td>42s</td><td>An eight-meter corridor</td></tr>
 <tr><td>7</td><td>Pillar Park</td><td>45s</td><td>Blind rear corners around concrete pillars</td></tr>
 <tr><td>8</td><td>S-Bend</td><td>50s</td><td>Two staggered walls and a late exit</td></tr>
 </tbody>
 </table>
 <p><strong>Full House</strong> looks impossible until you spot the gap. Approach from the open lane below the row, not from the top. The empty bay is easier to enter in reverse.</p>
-<p><strong>Tight Squeeze</strong> is a straight-line level disguised as a steering level. The corridor is eight metres wide, which is generous for a car but leaves no room for a correction. Enter square and keep the wheel centred.</p>
+<p><strong>Tight Squeeze</strong> is a straight-line level disguised as a steering level. The corridor is eight meters wide, which is generous for a car but leaves no room for a correction. Enter square and keep the wheel centered.</p>
 <p><strong>Pillar Park</strong> is the first level where the obstacle is inside the driving line. Clear the last pillar before you aim at the bay. If you turn while the rear quarter is still beside the pillar, you will hit it.</p>
 <p><strong>S-Bend</strong> is two corners in opposite directions. The mistake is to rush the second one. Complete the first turn, straighten, then set up the second. The exit is later than it looks.</p>`,
       },
@@ -214,14 +214,14 @@ export const GUIDES = [
 <tbody>
 <tr><td>9</td><td>Tight Row</td><td>48s</td><td>Reversing into a packed row</td></tr>
 <tr><td>10</td><td>Double Back</td><td>55s</td><td>A barrier that forces the long route</td></tr>
-<tr><td>11</td><td>Narrow Entry</td><td>55s</td><td>A 5.5-metre gap in a wall</td></tr>
+<tr><td>11</td><td>Narrow Entry</td><td>55s</td><td>A 5.5-meter gap in a wall</td></tr>
 <tr><td>12</td><td>Final Exam</td><td>60s</td><td>Pillars, cones and a one-car gap</td></tr>
 </tbody>
 </table>
 <p><strong>Tight Row</strong> is a reverse-parking level. Drive past the gap, stop when your rear axle is level with the car in front of it, then reverse in with a single turn. Do not try to enter nose-first.</p>
 <p><strong>Double Back</strong> punishes shortcut thinking. The barrier closes the direct lane, so the fast line is the long one. Follow the outside wall all the way around; the par time assumes you do.</p>
-<p><strong>Narrow Entry</strong> is 5.5 metres of gap, which is wider than the car and narrower than your comfort zone. Line up a full ten metres before the gap and do not steer inside it.</p>
-<p><strong>Final Exam</strong> combines everything: a pillar on the approach, a cone line, and a bay with one car of clearance. Treat it as three separate manoeuvres — clear the pillar, hold the cone lane, then park — rather than one continuous drive.</p>`,
+<p><strong>Narrow Entry</strong> is 5.5 meters of gap, which is wider than the car and narrower than your comfort zone. Line up a full ten meters before the gap and do not steer inside it.</p>
+<p><strong>Final Exam</strong> combines everything: a pillar on the approach, a cone line, and a bay with one car of clearance. Treat it as three separate maneuvers — clear the pillar, hold the cone lane, then park — rather than one continuous drive.</p>`,
       },
       {
         id: 'stars',
@@ -278,7 +278,7 @@ export const GUIDES = [
 <li><strong>Approach wide.</strong> Take the outside line into the lane that leads to the bay.</li>
 <li><strong>Stop alongside.</strong> For a reverse park, stop when your rear axle is level with the car in front of the slot.</li>
 <li><strong>One turn, one reverse.</strong> Full lock toward the bay, reverse until the car is at 45 degrees, then straighten.</li>
-<li><strong>Straighten and stop.</strong> Once the body is parallel to the bay lines, centre the wheel and reverse the last metre.</li>
+<li><strong>Straighten and stop.</strong> Once the body is parallel to the bay lines, center the wheel and reverse the last meter.</li>
 </ol>
 <p>If a level does not yield to that sequence, the walkthrough below explains what is different about it.</p>`,
       },
@@ -287,10 +287,10 @@ export const GUIDES = [
         heading: 'Levels 1–6',
         body: `<p><strong>1. First Day (35s).</strong> Drive straight up the left lane, turn right at the top and approach the bay from above. Stop with the car fully inside the lines. There is no trick here.</p>
 <p><strong>2. Around the Block (42s).</strong> Do not cut left around the island. Follow the lane to the right, past the parked cars, then turn left at the top. The bay faces you, so a nose-in park is fine.</p>
-<p><strong>3. Tight Neighbours (50s).</strong> Stop alongside the left-hand neighbour with your rear axle level with its front door. Full lock right, reverse to 45 degrees, straighten, then reverse straight. Do not add steering once the nose is inside the lines.</p>
-<p><strong>4. Cone Alley (45s).</strong> Hold the centre of the cone corridor. The bay is at the far end and faces you. The only failure mode is drifting wide and catching a wall, so keep the wheel still until the last cone is behind you.</p>
+<p><strong>3. Tight Neighbors (50s).</strong> Stop alongside the left-hand neighbor with your rear axle level with its front door. Full lock right, reverse to 45 degrees, straighten, then reverse straight. Do not add steering once the nose is inside the lines.</p>
+<p><strong>4. Cone Alley (45s).</strong> Hold the center of the cone corridor. The bay is at the far end and faces you. The only failure mode is drifting wide and catching a wall, so keep the wheel still until the last cone is behind you.</p>
 <p><strong>5. Full House (48s).</strong> The free bay is in the packed middle row. Approach from the lane below it, stop alongside the car to the right of the gap, and reverse in. Entering nose-first from above is possible but much slower.</p>
-<p><strong>6. Tight Squeeze (42s).</strong> This is a straight-line test. Enter the corridor square, keep the wheel centred and stop in the bay at the end. Any steering input inside the corridor costs you a mirror.</p>`,
+<p><strong>6. Tight Squeeze (42s).</strong> This is a straight-line test. Enter the corridor square, keep the wheel centered and stop in the bay at the end. Any steering input inside the corridor costs you a mirror.</p>`,
       },
       {
         id: 'seven-to-twelve',
@@ -299,7 +299,7 @@ export const GUIDES = [
 <p><strong>8. S-Bend (50s).</strong> Take the first corner slowly, straighten completely, then set up the second. The exit is later than it looks — do not begin the final turn until the bay is visible in the gap.</p>
 <p><strong>9. Tight Row (48s).</strong> Drive past the gap, stop with your rear axle level with the car in front, then reverse in with a single full-lock input. This is the level where the four-step sequence matters most.</p>
 <p><strong>10. Double Back (55s).</strong> The barrier closes the direct lane. Follow the outside wall the whole way around, even though it feels wrong. The par time assumes the long route.</p>
-<p><strong>11. Narrow Entry (55s).</strong> Line up ten metres before the gap and do not steer inside it. Once through, the bay is directly ahead. Brake early — the wall behind the bay is closer than it appears.</p>
+<p><strong>11. Narrow Entry (55s).</strong> Line up ten meters before the gap and do not steer inside it. Once through, the bay is directly ahead. Brake early — the wall behind the bay is closer than it appears.</p>
 <p><strong>12. Final Exam (60s).</strong> Break it into three jobs. First, clear the pillar on the approach. Second, hold the cone lane without touching either line. Third, reverse into the one-car gap using the four-step sequence. Do not rush the transition between them.</p>`,
       },
       {
@@ -307,7 +307,7 @@ export const GUIDES = [
         heading: 'If you are still stuck',
         body: `<ul>
 <li><strong>Repeated damage on the same corner?</strong> You are turning late. Start the turn one car width earlier.</li>
-<li><strong>Bay rejected at the end?</strong> The car is angled. Straighten the wheels and roll forward half a metre before stopping.</li>
+<li><strong>Bay rejected at the end?</strong> The car is angled. Straighten the wheels and roll forward half a meter before stopping.</li>
 <li><strong>Running out of time?</strong> Stop restarting mid-level. Learn a safe route first, then replay it for pace.</li>
 <li><strong>Cannot judge the rear?</strong> Use the bay line beside the car instead of the bumper. When the line is parallel, you are straight.</li>
 <li><strong>Still not clicking?</strong> Spend ten minutes in Free Drive on full-lock circles and straight reverses. It is the fastest fix available.</li>
@@ -342,7 +342,7 @@ export const GUIDES = [
     readingTime: '9 min read',
     updated: '2026-11-13',
     intro: `<p>“Best” is doing a lot of work in a search result. For this page it means three things: the car has believable handling, the levels are designed rather than generated, and the game is playable on the device you are holding right now.</p>
-<p>Every pick below is free, runs in a browser and needs no account. Four of the seven are our own games, which we have labelled clearly. The rest of the page explains what to look for so you can judge any parking game, including ones not listed here.</p>`,
+<p>Every pick below is free, runs in a browser and needs no account. All seven are our own games, which we disclose clearly below. The rest of the page explains what to look for so you can judge any parking game, including ones not listed here.</p>`,
     sections: [
       {
         id: 'picks',
@@ -350,13 +350,13 @@ export const GUIDES = [
         body: `<h3>1. Parking Fury — best place to start</h3>
 <p>Twelve daylight levels that teach one idea at a time. The handling is front-wheel-steered with a real wheelbase, so the car behaves consistently across every level. Best for anyone who has never played a parking game seriously. <a href="/parking-fury/">Play Parking Fury</a>.</p>
 <h3>2. Parking Fury 2 — best for a challenge</h3>
-<p>Ten night levels with tighter bays and par times five to ten seconds lower than the first game. The darker palette hides kerbs, which makes route planning part of the puzzle. <a href="/parking-fury-2/">Play Parking Fury 2</a>.</p>
+<p>Ten night levels with tighter bays and par times five to ten seconds lower than the first game. The darker palette hides curbs, which makes route planning part of the puzzle. <a href="/parking-fury-2/">Play Parking Fury 2</a>.</p>
 <h3>3. Parking Fury 3 — best garage game</h3>
 <p>Eight underground decks where concrete pillars sit inside the driving line. The shortest game in the series and the least forgiving. <a href="/parking-fury-3/">Play Parking Fury 3</a>.</p>
 <h3>4. Truck Parking — best heavy-vehicle game</h3>
-<p>An 8.4-metre rigid rig in a working goods yard. The difficulty is in the approach lane, not the dock. Slower and more deliberate than the car games. <a href="/truck-parking/">Play Truck Parking</a>.</p>
+<p>An 8.4-meter rigid rig in a working loading yard. The difficulty is in the approach lane, not the dock. Slower and more deliberate than the car games. <a href="/truck-parking/">Play Truck Parking</a>.</p>
 <h3>5. Bus Parking — best for masochists</h3>
-<p>Eleven metres of bus in a night depot. The longest vehicle on this list and the hardest to place cleanly. <a href="/bus-parking/">Play Bus Parking</a>.</p>
+<p>Eleven meters of bus in a night depot. The longest vehicle on this list and the hardest to place cleanly. <a href="/bus-parking/">Play Bus Parking</a>.</p>
 <h3>6. Parking Jam — best puzzle alternative</h3>
 <p>No steering, no timer. Eight sliding-block car puzzles with undo and a par move count. Ideal when you want to think rather than react. <a href="/parking-jam/">Play Parking Jam</a>.</p>
 <h3>7. Free Drive — best practice room</h3>
@@ -404,7 +404,7 @@ export const GUIDES = [
       },
       {
         q: 'Which parking game is hardest?',
-        a: 'Bus Parking. The vehicle is eleven metres long, the depots are at night and several bays sit between two other buses.',
+        a: 'Bus Parking. The vehicle is eleven meters long, the depots are at night and several bays sit between two other buses.',
       },
       {
         q: 'Are these the same as the 2016 Parking Fury game?',
@@ -436,8 +436,8 @@ export const GUIDES = [
       {
         id: 'bigger',
         heading: 'If you want a bigger vehicle',
-        body: `<p><strong><a href="/truck-parking/">Truck Parking</a></strong> replaces the sedan with an 8.4-metre rigid rig. The steering is slower, the turning circle is enormous and the five docks are approached through narrow lanes. It is the natural next step after the car games.</p>
-<p><strong><a href="/bus-parking/">Bus Parking</a></strong> goes further: eleven metres, five night depots and cone-lined lanes. If the truck feels manageable, the bus is the real test.</p>`,
+        body: `<p><strong><a href="/truck-parking/">Truck Parking</a></strong> replaces the sedan with an 8.4-meter rigid rig. The steering is slower, the turning circle is enormous and the five docks are approached through narrow lanes. It is the natural next step after the car games.</p>
+<p><strong><a href="/bus-parking/">Bus Parking</a></strong> goes further: eleven meters, five night depots and cone-lined lanes. If the truck feels manageable, the bus is the real test.</p>`,
       },
       {
         id: 'different',
@@ -478,7 +478,7 @@ export const GUIDES = [
     faq: [
       {
         q: 'Is there an official Parking Fury 2 or 3?',
-        a: 'Not from the original 2016 developer, as far as we know. The Parking Fury 2 and 3 on this site are our own original sequels, clearly labelled as GamesPlayLand games.',
+        a: 'Not from the original 2016 developer, as far as we know. The Parking Fury 2 and 3 on this site are our own original sequels, clearly labeled as GamesPlayLand games.',
       },
       {
         q: 'Are these games suitable for children?',

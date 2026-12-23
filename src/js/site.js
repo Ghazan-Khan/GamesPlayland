@@ -1,8 +1,20 @@
 /**
- * Site UI: mobile navigation and client-side search.
- * No dependencies, no tracking.
+ * Site UI: mobile navigation, accessible Games dropdown, privacy-safe event hook,
+ * and client-side search. No dependencies, no third-party tracking.
  */
 (function () {
+  /* ---------------- Privacy-safe event hook ---------------- */
+  window.gplTrack = function (eventName, detail) {
+    try {
+      document.dispatchEvent(new CustomEvent('gpl:event', { detail: { event: eventName, ...(detail || {}) } }));
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, detail || {});
+      }
+    } catch {
+      /* ignore analytics hook errors */
+    }
+  };
+
   /* ---------------- Mobile navigation ---------------- */
   const header = document.querySelector('.site-header');
   const toggle = document.querySelector('.nav-toggle');
@@ -14,6 +26,54 @@
     document.body.classList.toggle('nav-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (!open) closeAllDropdowns();
+  }
+
+  /* ---------------- Dropdown menus ---------------- */
+  const dropdowns = Array.from(document.querySelectorAll('[data-dropdown]'));
+
+  function setDropdown(wrapper, open) {
+    const trigger = wrapper.querySelector('.nav-dropdown-trigger');
+    const menu = wrapper.querySelector('.nav-dropdown-menu');
+    if (!trigger || !menu) return;
+    trigger.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+  }
+
+  function closeAllDropdowns(except) {
+    for (const dd of dropdowns) {
+      if (dd !== except) setDropdown(dd, false);
+    }
+  }
+
+  for (const dd of dropdowns) {
+    const trigger = dd.querySelector('.nav-dropdown-trigger');
+    const menu = dd.querySelector('.nav-dropdown-menu');
+    if (!trigger || !menu) continue;
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = trigger.getAttribute('aria-expanded') !== 'true';
+      closeAllDropdowns(dd);
+      setDropdown(dd, willOpen);
+    });
+
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        closeAllDropdowns(dd);
+        setDropdown(dd, true);
+        const first = menu.querySelector('a');
+        if (first) first.focus();
+      }
+    });
+
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        setDropdown(dd, false);
+        trigger.focus();
+      }
+    });
   }
 
   if (toggle) {
@@ -24,24 +84,39 @@
 
   if (nav) {
     nav.addEventListener('click', (e) => {
-      if (e.target.closest('a')) setNav(false);
+      if (e.target.closest('a')) {
+        closeAllDropdowns();
+        setNav(false);
+      }
     });
   }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && header && header.classList.contains('nav-open')) {
-      setNav(false);
-      toggle.focus();
+    if (e.key === 'Escape') {
+      closeAllDropdowns();
+      if (header && header.classList.contains('nav-open')) {
+        setNav(false);
+        toggle.focus();
+      }
     }
   });
 
   document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-dropdown]')) closeAllDropdowns();
     if (!header || !header.classList.contains('nav-open')) return;
     if (!header.contains(e.target)) setNav(false);
   });
 
   window.addEventListener('resize', () => {
     if (window.innerWidth > 820) setNav(false);
+  });
+
+  /* ---------------- Related game click tracking ---------------- */
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-track-related]');
+    if (link) {
+      window.gplTrack('related_game_click', { target_game: link.getAttribute('data-track-related') });
+    }
   });
 
   /* ---------------- Header search shortcut ---------------- */
@@ -84,11 +159,15 @@
       .replace(/'/g, '&#39;');
   }
 
+  function safeUrl(url) {
+    return typeof url === 'string' && url.startsWith('/') ? url : '/';
+  }
+
   function hit(item) {
-    return `<a class="related-card" href="${item.url}">
+    return `<a class="related-card" href="${esc(safeUrl(item.url))}">
       ${
         item.image
-          ? `<img src="${item.image}" alt="" width="640" height="400" loading="lazy" decoding="async">`
+          ? `<img src="${esc(safeUrl(item.image))}" alt="" width="640" height="400" loading="lazy" decoding="async">`
           : '<span class="search-kind" aria-hidden="true">' +
             esc((item.kind || 'Page').slice(0, 1)) +
             '</span>'
@@ -111,7 +190,7 @@
     if (statusEl) {
       statusEl.textContent = q
         ? `${matches.length} result${matches.length === 1 ? '' : 's'} for “${searchInput.value.trim()}”`
-        : 'Showing all games, categories and guides.';
+        : 'Showing all games, categories, and guides.';
     }
     if (emptyEl) emptyEl.hidden = matches.length !== 0;
 

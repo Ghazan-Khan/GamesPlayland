@@ -7,10 +7,10 @@ export const TRUCK_PARKING = {
   h1: 'Truck Parking – Play Online Free',
   title: 'Truck Parking – Free Browser Truck Parking Game',
   description:
-    'Play Truck Parking free online. Five loading-dock levels with an 8.4-metre rig, wide turning circles and tight reverse bays. Keyboard and touch controls.',
+    'Play Truck Parking free online. Five loading-dock levels with an 8.4-meter rig, wide turning circles and tight reverse bays. Keyboard and touch controls.',
   kicker: 'Heavy vehicle challenge',
   cardBlurb:
-    'An 8.4-metre rig, five loading docks and a turning circle that refuses to be rushed.',
+    'An 8.4-meter rig, five loading docks and a turning circle that refuses to be rushed.',
   category: 'truck',
   categoryLabel: 'Truck & bus',
   engine: 'parking',
@@ -26,7 +26,7 @@ export const TRUCK_PARKING = {
   duration: '1–5 minutes per level',
   players: '1 player',
   levelsCount: 5,
-  intro: `Truck Parking puts you behind an 8.4-metre rig in a working goods yard. The steering is slower, the turning circle is enormous and every dock has a wall somewhere near your trailer. Five levels, no shortcuts.`,
+  intro: `Truck Parking puts you behind an 8.4-meter rig in a working loading yard. The steering is slower, the turning circle is enormous and every dock has a wall somewhere near your trailer. Five levels, no shortcuts.`,
   about: `<p>A truck does not drive like a car, and this game does not pretend otherwise. The wheelbase is long, the steering lock is limited and the vehicle takes several seconds to change direction. You have to start every turn earlier than instinct suggests.</p>
 <p>The five levels are built around loading docks rather than car bays. Docks are wider than a car space but often approached through a narrow lane or between two parked trailers, so the difficulty comes from the approach rather than the slot itself. A clean run is a planned run: line up, commit, and do not add steering once the trailer is inside the lines.</p>
 <p>The damage meter and three-star scoring from the car games return unchanged. What changes is the cost of a mistake — a rig that clips a dock takes longer to recover, and the par times are set with that in mind.</p>`,
@@ -51,7 +51,7 @@ export const TRUCK_PARKING = {
   features: [
     {
       title: 'Long-wheelbase handling',
-      text: 'The rig turns slowly and cuts corners late. Every manoeuvre has to be planned a full vehicle length ahead.',
+      text: 'The rig turns slowly and cuts corners late. Every maneuver has to be planned a full vehicle length ahead.',
     },
     {
       title: 'Five dock layouts',
@@ -63,7 +63,7 @@ export const TRUCK_PARKING = {
     },
     {
       title: 'Trailer-aware collisions',
-      text: 'The full 8.4-metre body collides, not just the cab, so a clean cab does not mean a clean run.',
+      text: 'The full 8.4-meter body collides, not just the cab, so a clean cab does not mean a clean run.',
     },
     {
       title: 'Same star system',
@@ -80,8 +80,8 @@ export const TRUCK_PARKING = {
       text: 'At low speed, a full stop and a fresh steering input is faster than trying to adjust while rolling.',
     },
     {
-      title: 'Use reverse for the final metre',
-      text: 'Most docks are easier to enter backwards. Line the trailer up, then reverse straight in.',
+      title: 'Use reverse for the final meter',
+      text: 'Most docks are easier to enter backward. Line the trailer up, then reverse straight in.',
     },
     {
       title: 'Watch the trailer, not the cab',

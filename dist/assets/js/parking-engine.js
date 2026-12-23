@@ -18,40 +18,40 @@ const THEME = {
     wallTop: '#4b5a69',
     pillar: '#4a5158',
     fog: null,
-    accent: '#c6ff2e',
+    accent: '#ff8a3d',
   },
   night: {
-    ground: '#131b27',
-    groundAlt: '#16202e',
-    edge: '#1f2c3e',
-    line: 'rgba(190,215,255,0.16)',
-    wall: '#232e3d',
-    wallTop: '#314054',
-    pillar: '#333d4a',
-    fog: 'rgba(4,7,12,0.52)',
-    accent: '#c6ff2e',
+    ground: '#121a30',
+    groundAlt: '#17213d',
+    edge: '#233258',
+    line: 'rgba(190,215,255,0.20)',
+    wall: '#263452',
+    wallTop: '#3a4f78',
+    pillar: '#374666',
+    fog: 'rgba(7,12,24,0.44)',
+    accent: '#ff8a3d',
   },
   garage: {
-    ground: '#1f2327',
-    groundAlt: '#23282d',
-    edge: '#2c3339',
-    line: 'rgba(255,255,255,0.15)',
-    wall: '#363c42',
-    wallTop: '#4a525a',
-    pillar: '#454c53',
-    fog: 'rgba(3,5,8,0.28)',
-    accent: '#c6ff2e',
+    ground: '#1d2436',
+    groundAlt: '#232c42',
+    edge: '#303b57',
+    line: 'rgba(255,255,255,0.18)',
+    wall: '#3a445e',
+    wallTop: '#515e80',
+    pillar: '#4b5670',
+    fog: 'rgba(8,12,22,0.22)',
+    accent: '#ff8a3d',
   },
   sandbox: {
-    ground: '#1a2634',
-    groundAlt: '#1e2d3d',
-    edge: '#26384b',
-    line: 'rgba(255,255,255,0.16)',
-    wall: '#33424f',
-    wallTop: '#465868',
-    pillar: '#3c4a58',
+    ground: '#182640',
+    groundAlt: '#1e3050',
+    edge: '#294066',
+    line: 'rgba(255,255,255,0.18)',
+    wall: '#324869',
+    wallTop: '#47638f',
+    pillar: '#3f5678',
     fog: null,
-    accent: '#c6ff2e',
+    accent: '#38bdf8',
   },
 };
 
@@ -148,9 +148,41 @@ export function initParkingGame({ data, stage, canvas }) {
   const keys = { up: false, down: false, left: false, right: false, brake: false };
   const touch = { accelerate: false, brake: false, left: false, right: false, handbrake: false };
 
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isTouch =
-    window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+    window.matchMedia('(pointer: coarse)').matches &&
+    !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (isTouch) stage.classList.add('touch-device');
+
+  function track(eventName, detail) {
+    if (typeof window.gplTrack === 'function') {
+      window.gplTrack(eventName, { game_slug: data.slug, ...(detail || {}) });
+    }
+  }
+
+  function pollGamepad() {
+    if (!navigator.getGamepads) return { throttle: 0, steer: 0, handbrake: false };
+    let pads;
+    try {
+      pads = navigator.getGamepads();
+    } catch {
+      return { throttle: 0, steer: 0, handbrake: false };
+    }
+    const pad = pads && Array.from(pads).find((p) => p && p.connected);
+    if (!pad) return { throttle: 0, steer: 0, handbrake: false };
+    const dead = (v) => (Math.abs(v) < 0.15 ? 0 : v);
+    const axisSteer = dead(pad.axes[0] || 0);
+    const dpadSteer = (pad.buttons[15]?.pressed ? 1 : 0) - (pad.buttons[14]?.pressed ? 1 : 0);
+    const rt = pad.buttons[7]?.value || 0;
+    const lt = pad.buttons[6]?.value || 0;
+    const dpadThrottle = (pad.buttons[12]?.pressed ? 1 : 0) - (pad.buttons[13]?.pressed ? 1 : 0);
+    const btnThrottle = (pad.buttons[0]?.pressed ? 1 : 0) - (pad.buttons[1]?.pressed ? 1 : 0);
+    const throttle = Math.max(-1, Math.min(1, rt - lt + dpadThrottle + btnThrottle));
+    const steer = Math.max(-1, Math.min(1, axisSteer + dpadSteer));
+    const handbrake = Boolean(pad.buttons[2]?.pressed || pad.buttons[3]?.pressed);
+    return { throttle, steer, handbrake };
+  }
 
   /* ---------------------------------------------------------------- */
   /* Setup                                                            */
@@ -294,7 +326,7 @@ export function initParkingGame({ data, stage, canvas }) {
       return;
     }
     if (e.key === 'r' || e.key === 'R') {
-      if (!finished || isSandbox) restart();
+      if (isSandbox) respawn();
       else restart();
     } else if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
       if (running && !finished) togglePause();
@@ -340,6 +372,7 @@ export function initParkingGame({ data, stage, canvas }) {
 
   function restart() {
     if (!level) return;
+    track('game_restart', { level: levelIndex + 1 });
     buildLevel(levelIndex);
     lastFrame = performance.now();
   }
@@ -368,9 +401,11 @@ export function initParkingGame({ data, stage, canvas }) {
 
   function toggleFullscreen() {
     if (!document.fullscreenElement) {
-      if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
+      if (stage.requestFullscreen) {
+        stage.requestFullscreen().then(() => track('game_fullscreen', { state: 'enter' })).catch(() => {});
+      }
     } else if (document.exitFullscreen) {
-      document.exitFullscreen().catch(() => {});
+      document.exitFullscreen().then(() => track('game_fullscreen', { state: 'exit' })).catch(() => {});
     }
   }
 
@@ -380,8 +415,8 @@ export function initParkingGame({ data, stage, canvas }) {
     if (now - lastDamage < 0.65) return;
     lastDamage = now;
     damage = Math.min(100, damage + amount);
-    shake = 1;
-    flash = 0.55;
+    shake = prefersReducedMotion ? 0 : 1;
+    flash = prefersReducedMotion ? 0.18 : 0.55;
     if (damage >= 100) fail();
   }
 
@@ -389,11 +424,14 @@ export function initParkingGame({ data, stage, canvas }) {
     if (!running || paused || finished) return;
     time += dt;
 
-    const throttle =
+    const gp = pollGamepad();
+    const keyThrottle =
       (keys.up || touch.accelerate ? 1 : 0) - (keys.down || touch.brake ? 1 : 0);
-    const steerInput =
+    const keySteer =
       (keys.right || touch.right ? 1 : 0) - (keys.left || touch.left ? 1 : 0);
-    const handbrake = keys.brake || touch.handbrake;
+    const throttle = keyThrottle !== 0 ? keyThrottle : gp.throttle;
+    const steerInput = keySteer !== 0 ? keySteer : gp.steer;
+    const handbrake = keys.brake || touch.handbrake || gp.handbrake;
 
     const targetSteer = steerInput * spec.maxSteer;
     car.steer = lerp(car.steer, targetSteer, 1 - Math.exp(-9 * dt));
@@ -516,6 +554,7 @@ export function initParkingGame({ data, stage, canvas }) {
       writeStore(bestKey, bests);
     }
     updateLevelStrip();
+    track('game_complete', { level: levelIndex + 1, stars: starsEarned, time_s: Number(time.toFixed(1)), damage });
     showWin(starsEarned);
   }
 
@@ -561,7 +600,7 @@ export function initParkingGame({ data, stage, canvas }) {
       <div class="overlay-actions">
         ${hasNext ? '<button class="btn btn--sm" type="button" data-next>Next level</button>' : ''}
         <button class="btn btn--ghost btn--sm" type="button" data-retry>Retry</button>
-        <a class="btn btn--ghost btn--sm" href="/${data.slug}/">Back to game page</a>
+        <a class="btn btn--ghost btn--sm" href="/#featured-games">All games</a>
       </div>
     `);
     el.querySelector('[data-retry]').addEventListener('click', restart);
@@ -713,7 +752,7 @@ export function initParkingGame({ data, stage, canvas }) {
         ctx.fillStyle = 'rgba(255,255,255,0.12)';
         ctx.fillRect(-o.hx, -o.hy, o.hx * 2, 0.22);
         // hazard band
-        ctx.fillStyle = 'rgba(198,255,46,0.5)';
+        ctx.fillStyle = 'rgba(255,138,61,0.68)';
         ctx.fillRect(-o.hx, o.hy - 0.3, o.hx * 2, 0.16);
         ctx.restore();
         continue;
@@ -739,16 +778,16 @@ export function initParkingGame({ data, stage, canvas }) {
     ctx.translate(bayObb.cx, bayObb.cy);
     ctx.rotate(bayObb.angle);
     const pulse = 0.5 + Math.sin(t * 3) * 0.16;
-    ctx.fillStyle = `rgba(198,255,46,${0.1 + pulse * 0.08})`;
+    ctx.fillStyle = `rgba(255,138,61,${0.12 + pulse * 0.08})`;
     ctx.fillRect(-bayObb.hx, -bayObb.hy, bayObb.hx * 2, bayObb.hy * 2);
     ctx.setLineDash([0.55, 0.4]);
     ctx.lineWidth = 0.12;
-    ctx.strokeStyle = `rgba(198,255,46,${0.6 + pulse * 0.3})`;
+    ctx.strokeStyle = `rgba(255,168,76,${0.7 + pulse * 0.25})`;
     ctx.strokeRect(-bayObb.hx, -bayObb.hy, bayObb.hx * 2, bayObb.hy * 2);
     ctx.setLineDash([]);
 
     // corner ticks
-    ctx.strokeStyle = '#c6ff2e';
+    ctx.strokeStyle = '#ff9d42';
     ctx.lineWidth = 0.16;
     const tick = 0.7;
     for (const [sx, sy] of [
@@ -764,7 +803,7 @@ export function initParkingGame({ data, stage, canvas }) {
       ctx.stroke();
     }
 
-    ctx.fillStyle = 'rgba(198,255,46,0.75)';
+    ctx.fillStyle = 'rgba(255,168,76,0.85)';
     ctx.font = '700 1.5px system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
