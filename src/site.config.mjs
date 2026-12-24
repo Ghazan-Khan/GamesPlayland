@@ -24,6 +24,7 @@ export const ANALYTICS = {
   ga4MeasurementId: '', // e.g. 'G-XXXXXXXXXX'
   clarityProjectId: '', // e.g. 'abcdefghij'
   gscVerification: 'OEFWOhvX6Oud3N_2btuvRQH-OGLYkw-TwU3FIXXMWVk',  // Google Search Console meta content token
+  bingVerification: 'D6453C964CDF856239883FC6662D42F3', // Bing Webmaster Tools meta content token
   adsenseClientId: 'ca-pub-8529492354927093', // Google AdSense publisher ID
 };
 
