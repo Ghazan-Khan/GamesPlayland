@@ -98,6 +98,9 @@ function head({
   const gscMeta = ANALYTICS.gscVerification
     ? `\n<meta name="google-site-verification" content="${esc(ANALYTICS.gscVerification)}">`
     : '';
+  const bingMeta = ANALYTICS.bingVerification
+    ? `\n<meta name="msvalidate.01" content="${esc(ANALYTICS.bingVerification)}">`
+    : '';
   const adsenseScript = ANALYTICS.adsenseClientId
     ? `\n<meta name="google-adsense-account" content="${esc(ANALYTICS.adsenseClientId)}">\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(ANALYTICS.adsenseClientId)}"\n     crossorigin="anonymous"></script>`
     : '';
@@ -107,7 +110,7 @@ function head({
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${abs(canonical)}">
-<meta name="robots" content="${noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">${gscMeta}${adsenseScript}
+<meta name="robots" content="${noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">${gscMeta}${bingMeta}${adsenseScript}
 <meta name="theme-color" content="${SITE.themeColor}">
 <meta name="color-scheme" content="dark">
 <meta property="og:site_name" content="${SITE.name}">
