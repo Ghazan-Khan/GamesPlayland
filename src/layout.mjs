@@ -99,7 +99,7 @@ function head({
     ? `\n<meta name="google-site-verification" content="${esc(ANALYTICS.gscVerification)}">`
     : '';
   const adsenseScript = ANALYTICS.adsenseClientId
-    ? `\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(ANALYTICS.adsenseClientId)}"\n     crossorigin="anonymous"></script>`
+    ? `\n<meta name="google-adsense-account" content="${esc(ANALYTICS.adsenseClientId)}">\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(ANALYTICS.adsenseClientId)}"\n     crossorigin="anonymous"></script>`
     : '';
   return `<head>
 <meta charset="utf-8">
