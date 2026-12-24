@@ -1143,42 +1143,45 @@ const TRUST = {
     title: 'Privacy Policy – GamesPlayLand',
     description: 'A plain-language privacy policy for GamesPlayLand: what is stored in your browser, what is not collected, and how to remove local game data.',
     h1: 'Privacy Policy',
-    kicker: 'Last updated 13 November 2026',
-    intro: 'This policy is short because the site collects very little. There are no accounts, no advertising trackers and no third-party analytics inside the games.',
+    kicker: 'Last updated December 24, 2026',
+    intro: 'This policy explains what is stored in your browser, what we do not collect directly, and how Google AdSense advertising operates on GamesPlayLand.',
     sections: [
       {
         heading: 'What we store',
-        body: `<p>The games save your best stars and times in your browser’s local storage. This data stays on your device and is not transmitted to us. It is keyed to the game’s slug and contains only level indices, star counts and times.</p>
+        body: `<p>The games save your best stars and times in your browser’s local storage. This data stays on your device and is not transmitted to us. It is keyed to the game’s slug and contains only level indices, star counts, and times.</p>
 <p>Our web server may record standard request logs (IP address, user agent, requested URL, timestamp) for security and capacity planning. These logs are not used to build profiles and are retained only as long as needed for those purposes.</p>`,
       },
       {
-        heading: 'What we do not collect',
+        heading: 'Advertising and Google AdSense',
+        body: `<p>GamesPlayLand loads Google AdSense (<code>pagead2.googlesyndication.com</code>) to display advertising and support keeping the games free. Third-party vendors, including Google, may use cookies or similar technologies to serve ads based on a user’s prior visits to this website or other websites.</p>
+<p>Google’s use of advertising cookies enables it and its partners to serve ads to visitors based on their visits to GamesPlayLand and/or other sites on the internet. You may opt out of personalized advertising by visiting <a href="https://myadcenter.google.com/" rel="noopener noreferrer">Google My Ad Center</a> or <a href="https://optout.aboutads.info/" rel="noopener noreferrer">aboutads.info</a>.</p>`,
+      },
+      {
+        heading: 'What we do not collect directly',
         body: `<ul>
-<li>No names, email addresses or account details, because there are no accounts.</li>
-<li>No advertising identifiers or cross-site tracking cookies.</li>
-<li>No third-party analytics scripts inside the games.</li>
-<li>No precise location data.</li>
-<li>No payment information, because nothing is sold.</li>
+<li>No names, email addresses, or account details, because there are no accounts.</li>
+<li>No precise location data collected by our games.</li>
+<li>No payment information, because nothing is sold directly on the site.</li>
 </ul>`,
       },
       {
         heading: 'Cookies and local storage',
-        body: `<p>We do not set advertising cookies. The site may use local storage for game progress and for interface preferences such as sound or reduced motion. You can clear this at any time through your browser’s site data settings; doing so removes your saved stars.</p>`,
+        body: `<p>Our games use local storage for progress and interface preferences such as reduced motion. Third-party advertising services such as Google AdSense may set cookies subject to your browser settings and regional consent choices. You can clear local storage and cookies at any time through your browser’s site data settings.</p>`,
       },
       {
         heading: 'Children',
-        body: `<p>The games are suitable for a general audience and do not collect personal information from anyone, including children. There is no chat, no user-generated content and no social feature.</p>`,
+        body: `<p>The games are suitable for a general audience and we do not knowingly collect personal information directly from anyone, including children. There is no chat, no user-generated content, and no social feature.</p>`,
       },
       {
         heading: 'Your choices and contact',
-        body: `<p>Because we do not hold personal data about players, there is usually nothing to access, correct or delete on our side. If you have a privacy question, email <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
+        body: `<p>Because we do not hold accounts or player databases, there is usually nothing to access, correct, or delete on our side. If you have a privacy question, email <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
 <p>If we add a feature that changes this policy, we will update the date at the top of the page before the feature goes live.</p>`,
       },
     ],
     faq: [
       {
-        q: 'Do you use cookies to track me?',
-        a: 'No advertising or cross-site tracking cookies are used. Local storage is used only to remember game progress and interface preferences.',
+        q: 'Does GamesPlayLand use cookies?',
+        a: 'Our games use local storage only for progress and preferences. Google AdSense may use cookies to serve and measure ads, which you can manage in your browser or Google My Ad Center.',
       },
       {
         q: 'Is my progress sent to a server?',

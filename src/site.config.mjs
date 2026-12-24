@@ -11,7 +11,7 @@ export const SITE = {
   themeColor: '#0b1020',
   accent: '#ff8a3d',
   launchDate: '2026-11-13',
-  updatedDate: '2026-12-22',
+  updatedDate: '2026-12-24',
   author: 'GamesPlayLand',
   socialProfiles: [],
 };
@@ -23,7 +23,8 @@ export const SITE = {
 export const ANALYTICS = {
   ga4MeasurementId: '', // e.g. 'G-XXXXXXXXXX'
   clarityProjectId: '', // e.g. 'abcdefghij'
-  gscVerification: '',  // Google Search Console meta content token
+  gscVerification: 'OEFWOhvX6Oud3N_2btuvRQH-OGLYkw-TwU3FIXXMWVk',  // Google Search Console meta content token
+  adsenseClientId: 'ca-pub-8529492354927093', // Google AdSense publisher ID
 };
 
 export const GAMES_MENU = [
