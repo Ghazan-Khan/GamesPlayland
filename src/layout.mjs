@@ -98,13 +98,16 @@ function head({
   const gscMeta = ANALYTICS.gscVerification
     ? `\n<meta name="google-site-verification" content="${esc(ANALYTICS.gscVerification)}">`
     : '';
+  const adsenseScript = ANALYTICS.adsenseClientId
+    ? `\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(ANALYTICS.adsenseClientId)}"\n     crossorigin="anonymous"></script>`
+    : '';
   return `<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${abs(canonical)}">
-<meta name="robots" content="${noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">${gscMeta}
+<meta name="robots" content="${noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">${gscMeta}${adsenseScript}
 <meta name="theme-color" content="${SITE.themeColor}">
 <meta name="color-scheme" content="dark">
 <meta property="og:site_name" content="${SITE.name}">

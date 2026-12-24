@@ -176,20 +176,27 @@ write(
 const analyticsConnect = [
   ANALYTICS.ga4MeasurementId ? 'https://www.google-analytics.com https://region1.google-analytics.com' : '',
   ANALYTICS.clarityProjectId ? 'https://*.clarity.ms' : '',
+  ANALYTICS.adsenseClientId ? 'https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://www.google.com' : '',
 ].filter(Boolean).join(' ');
 
 const analyticsScript = [
   ANALYTICS.ga4MeasurementId ? 'https://www.googletagmanager.com' : '',
   ANALYTICS.clarityProjectId ? 'https://www.clarity.ms' : '',
+  ANALYTICS.adsenseClientId ? 'https://pagead2.googlesyndication.com https://adservice.google.com https://tpc.googlesyndication.com https://ep2.adtrafficquality.google' : '',
 ].filter(Boolean).join(' ');
+
+const adFrameSrc = ANALYTICS.adsenseClientId
+  ? 'https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://ep2.adtrafficquality.google'
+  : '';
 
 const csp = [
   "default-src 'self'",
-  `script-src 'self'${analyticsScript ? ` ${analyticsScript}` : ''}`,
+  `script-src 'self'${analyticsScript ? ` ${analyticsScript}` : ''}${ANALYTICS.adsenseClientId ? " 'unsafe-inline'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https:",
   "font-src 'self'",
   `connect-src 'self'${analyticsConnect ? ` ${analyticsConnect}` : ''}`,
+  ...(adFrameSrc ? [`frame-src 'self' ${adFrameSrc}`] : []),
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",
